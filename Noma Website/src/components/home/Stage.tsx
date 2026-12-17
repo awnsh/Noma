@@ -15,6 +15,12 @@ const IMAGES = {
   layers: { w: 1536, h: 864, sm: 960, sizes: '(min-width: 1200px) 1200px, 100vw' },
   switch: { w: 640, h: 864, sm: 420, sizes: '(min-width: 1024px) 480px, 90vw' },
   fingers: { w: 1536, h: 560, sm: 960, sizes: '(min-width: 1024px) 760px, 100vw' },
+  // switchable feel (2026-12-17), originals in design/renders/switchable-feel
+  'feel-hero': { w: 1536, h: 864, sm: 960, sizes: '(min-width: 1200px) 1200px, 100vw' },
+  'feel-layers': { w: 1536, h: 864, sm: 960, sizes: '(min-width: 1200px) 1200px, 100vw' },
+  'feel-onoff': { w: 1536, h: 864, sm: 960, sizes: '(min-width: 1024px) 760px, 100vw' },
+  'feel-curve': { w: 1536, h: 864, sm: 960, sizes: '(min-width: 1200px) 1100px, 100vw' },
+  'feel-key': { w: 1536, h: 864, sm: 960, sizes: '(min-width: 1200px) 1000px, 100vw' },
 } as const
 
 export type Marker = { n: number; x: number; y: number }

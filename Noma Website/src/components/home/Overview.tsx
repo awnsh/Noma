@@ -9,7 +9,7 @@ import Reveal from '../ui/Reveal'
  */
 
 const POINTS = [
-  { title: 'Every key, measured', body: 'A magnet and a sensor under each key read the whole press.' },
+  { title: 'Two feels, one key', body: 'Tactile or linear on every switch, from the Feel key.' },
   { title: 'Tuned to how you type', body: 'Each key’s actuation point moves to where you actually press it.' },
   { title: 'Just a keyboard', body: 'Plug it in and type on any computer. No app needed.' },
   { title: 'Yours, and private', body: 'It learns on the keyboard. No account, no subscription.' },
@@ -47,7 +47,7 @@ export default function Overview() {
 
         <Reveal className="mt-12 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center sm:mt-20">
           <span className="label-xs text-accent">Coming next</span>
-          <span className="text-[clamp(1.1rem,2vw,1.4rem)] font-medium text-ink">It’s learning to fix your mistakes.</span>
+          <span className="text-[clamp(1.1rem,2vw,1.4rem)] font-medium text-ink">It’s learning when you type too hard.</span>
         </Reveal>
       </div>
     </section>

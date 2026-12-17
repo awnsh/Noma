@@ -1,15 +1,15 @@
 import { useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion'
 import Stage, { Legend } from './Stage'
-import SwitchAnimation from './SwitchAnimation'
 
 
 /**
- * Why Noma is different, in three visual beats (2026-11-12). The hero's side
- * render already shows the point (every key knows how far it went); these
- * show how:
- *   1. a magnet and a sensor under every key (exploded render)
- *   2. the sensor reads the whole press (animated switch built from the render)
+ * Why Noma is different, in three visual beats (2026-11-12, reworked
+ * 2026-12-17 for the switchable feel). The hero makes the claim (tactile
+ * for typing, linear for games); these show how:
+ *   1. inside: a sensor under every key, and a switchable magnet beside it
+ *   2. the Feel key: one press flips every magnet (rendered pair, magnet on
+ *      and off). Replaced the switch-press animation.
  *   3. then it tunes every key to the way you type (close-up render, each key's
  *      actuation point counting from the 2.0 mm default to where you press it).
  *      Per key, not per finger: it never knows which finger pressed a key,
@@ -21,10 +21,11 @@ import SwitchAnimation from './SwitchAnimation'
  */
 
 const INSIDE = [
-  { n: 1, title: 'Keycaps', body: 'Legend-free, one orange key.' },
+  { n: 1, title: 'Keycaps', body: 'Printed legends, one orange Feel key.' },
   { n: 2, title: 'Magnetic switches', body: 'A small magnet rides in every key.' },
-  { n: 3, title: 'A sensor per key', body: 'Reads that magnet the whole way down.' },
-  { n: 4, title: 'Aluminium case', body: 'A solid, quiet base.' },
+  { n: 3, title: 'Feel magnets', body: 'One beside every switch. It makes the bump.' },
+  { n: 4, title: 'A sensor per key', body: 'Reads the press the whole way down.' },
+  { n: 5, title: 'Aluminium case', body: 'A solid, quiet base.' },
 ]
 
 type Beat = { eyebrow: string; title: string; body: ReactNode; extra?: ReactNode }
@@ -32,14 +33,20 @@ type Beat = { eyebrow: string; title: string; body: ReactNode; extra?: ReactNode
 const BEATS: Beat[] = [
   {
     eyebrow: '01 · Inside',
-    title: 'A magnet and a sensor under every key.',
-    body: 'Ordinary keyboards only know whether a key is down. Every Noma key carries a small magnet, with a sensor underneath that reads it.',
+    title: 'Two magnets at every key.',
+    body: 'A sensor under each key reads its magnet the whole way down, so every key knows how far it went. Beside it sits a second, switchable magnet. That one decides how the key feels.',
     extra: <Legend items={INSIDE} className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4" />,
   },
   {
-    eyebrow: '02 · Sensing',
-    title: 'The sensor reads the whole press.',
-    body: 'As a key goes down, its magnet closes in on the sensor. Noma tracks every fraction of a millimetre, not just on or off.',
+    eyebrow: '02 · Feel',
+    title: 'One key changes how every key feels.',
+    body: (
+      <>
+        Switched on, the side magnet pulls on the switch and gives each key a real tactile bump, felt on the key you
+        press. Switched off, every key is smooth and linear. Press the Feel key to flip all of them at once.{' '}
+        <span className="text-ink">No switches to swap. Nothing moves.</span>
+      </>
+    ),
   },
   {
     eyebrow: '03 · Learning',
@@ -70,17 +77,30 @@ function Visual({ i, active }: { i: number; active: boolean }) {
   if (i === 0)
     return (
       <Stage
-        name="layers"
-        alt="Concept render, exploded view of the Noma keyboard: keycaps, a plate of magnetic switches, a circuit board with a sensor under every switch, and the aluminium case."
+        name="feel-layers"
+        alt="Concept render, exploded view of the Noma keyboard: printed charcoal keycaps with one orange Feel key, a plate of magnetic switches, a layer of small copper feel magnets, one beside every switch, a sensor board, and the aluminium case."
         markers={[
-          { n: 1, x: 80.5, y: 21 },
-          { n: 2, x: 77.5, y: 41.5 },
-          { n: 3, x: 80, y: 59 },
-          { n: 4, x: 80.5, y: 78 },
+          { n: 1, x: 87, y: 17 },
+          { n: 2, x: 88, y: 42 },
+          { n: 3, x: 88, y: 58 },
+          { n: 4, x: 88, y: 72 },
+          { n: 5, x: 90, y: 86 },
         ]}
       />
     )
-  if (i === 1) return <SwitchAnimation active={active} />
+  if (i === 1)
+    return (
+      <div>
+        <Stage
+          name="feel-onoff"
+          alt="Concept render, two identical switches in cutaway. On the left the feel magnet beside the switch glows orange and its field reaches the steel tab on the stem: tactile. On the right the magnet is dark: linear."
+        />
+        <div className="mt-2 grid grid-cols-2 text-center text-[13px]">
+          <p className="text-accent">Feel on · tactile</p>
+          <p className="text-faint">Feel off · linear</p>
+        </div>
+      </div>
+    )
   return (
     <div>
       <Stage
