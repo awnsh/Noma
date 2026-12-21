@@ -13,7 +13,7 @@ export default function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <div className="flex items-center gap-4 text-ink">
           <Logo />
-          <span className="text-sm text-faint">Tactile or linear, one key away.</span>
+          <span className="text-sm text-faint">The keyboard that learns how you type.</span>
         </div>
         <div className="flex items-center gap-6 text-sm">
           {links.map((l) => (

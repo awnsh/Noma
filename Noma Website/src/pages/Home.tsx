@@ -11,20 +11,15 @@ import SiteLink from '../components/layout/SiteLink'
 import { BUILD_LINKS } from '../data/config'
 
 /**
- * 2026-11-12, focused pass: four sections, all on the renders' own #050505.
- * 2026-12-17: the product is now the switchable-feel board (tactile or
- * linear from one Feel key, via a switchable magnet at each switch), with
- * per-key tuning as its second feature. The copy leads with the feel.
+ * 2026-12-21: the product is a slim 65% keyboard whose keys adjust to the
+ * person typing. The copy says what that does for them, never the feature's
+ * name. (Before this, the switchable tactile/linear board.)
  *
- *   Hero       what it is: the claim, the waitlist, and the side render with
- *              each key labelled by how far it went
- *   Explainer  why it's different, pinned and scroll-driven (Explainer.tsx):
- *              two magnets per key, the Feel key, per-key tuning
- *   Overview   the payoff on the renders (a missed key caught, a brushed key
- *              ignored), the product in four lines,
- *              and the one-line teaser
- *   WhyItTunes why one keyboard with two feels, why it tunes itself, who
- *              it's for, and what's still being tested before it's claimed
+ *   Hero       the claim, the waitlist, the board from above
+ *   Explainer  soft presses count, stray touches don't, it keeps fitting
+ *   Overview   the two mistakes it goes after, shown on a key
+ *   WhyItTunes how it differs, the sensor, the design, who it's for, and
+ *              what's still being tested before it's claimed
  *   Waitlist   signup + built in public
  *
  * Kept off the page: how mistake-fixing works, specs, prices, dates,
@@ -63,18 +58,18 @@ export default function Home() {
       <section id="top" ref={heroRef} className="relative mx-auto max-w-6xl px-4 pt-32 sm:px-8 sm:pt-40">
         <div className="mx-auto max-w-4xl text-center">
           <HeroIn>
-            <h1 className="font-wide mx-auto max-w-[16ch] text-balance text-[clamp(2.6rem,7vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-ink">
-              <span className="block">
-                Tactile when you <span className="whitespace-nowrap"><TypeWord />.</span>
+            <h1 className="font-wide mx-auto max-w-[14ch] text-balance text-[clamp(2.6rem,7vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-ink">
+              However you{' '}
+              <span className="whitespace-nowrap">
+                <TypeWord />,
               </span>{' '}
-              <span className="block">Linear when you play.</span>
+              every letter lands.
             </h1>
           </HeroIn>
           <HeroIn delay={0.1}>
             <p className="mx-auto mt-6 max-w-[44ch] text-pretty text-[clamp(1.05rem,1.5vw,1.25rem)] leading-relaxed text-muted">
-              <span className="font-semibold text-ink">One keyboard, two feels.</span> Press the Feel key and every switch
-              changes: a real bump under your finger for typing, or a smooth magnetic stroke for games. And it tunes
-              each key to the way you type.
+              Noma learns how you press each key, then adjusts that key to match.{' '}
+              <span className="text-ink">Soft presses count. Accidental ones don’t.</span> You just type.
             </p>
           </HeroIn>
           <HeroIn delay={0.18} className="mt-8 flex justify-center">
@@ -82,18 +77,17 @@ export default function Home() {
           </HeroIn>
         </div>
 
-        <HeroIn delay={0.3} className="-mx-4 sm:-mx-8">
+        <HeroIn delay={0.3} className="mt-14 sm:mt-20">
           <motion.div className="overflow-hidden" style={{ scale, opacity: fade }}>
             <Stage
-              name="feel-hero"
+              name="low-top"
+              fade={false}
               priority
-              alt="Concept render of the Noma keyboard from the front: dark aluminium case, charcoal keys with printed legends, and one orange key marked FEEL at the top right with a small orange light beside it."
+              alt="Concept render of the Noma keyboard from above: slim black aluminium case, 67 charcoal keys with printed legends, the top right corner sliced off at an angle with a thin line of light, the Noma mark engraved beside it, and one orange key below."
             />
           </motion.div>
         </HeroIn>
-        <p className="-mt-2 pb-4 text-center text-[12px] text-faint sm:-mt-6">
-          Concept render. The orange key is the Feel key; its light shows the mode.
-        </p>
+        <p className="mt-6 pb-10 text-center text-[12px] text-faint">Concept render.</p>
       </section>
 
       {/* WHY IT'S DIFFERENT */}
@@ -108,12 +102,6 @@ export default function Home() {
       {/* WAITLIST + BUILD */}
       <section id="waitlist" className="scroll-mt-20 border-t border-line">
         <div className="mx-auto max-w-6xl px-4 py-24 text-center sm:px-8 sm:py-36">
-          <Reveal className="-mx-4 mb-14 sm:-mx-8 sm:mb-20">
-            <Stage
-              name="feel-key"
-              alt="Concept render, close-up of the orange key marked FEEL in the corner of the Noma keyboard, next to F12 and Backspace, its light on."
-            />
-          </Reveal>
           <Reveal>
             <h2 className="font-wide mx-auto max-w-[13ch] text-balance text-[clamp(2.6rem,6.5vw,5rem)] font-semibold leading-[0.96] tracking-[-0.05em] text-ink">
               Be one of the first to type on it.
@@ -165,8 +153,8 @@ export default function Home() {
           </Reveal>
         </div>
         <p className="mx-auto max-w-6xl px-4 pb-10 text-center text-[13px] text-faint sm:px-8">
-          Product images are concept renders. Drawings and numbers illustrate how the feel and the tuning work; they are
-          not measurements or specifications. The switchable feel is a prototype being tested.
+          Product images are concept renders. Drawings and numbers show how the adjusting is meant to work; they are not
+          measurements or specifications. Noma is a prototype in development, and features may change.
         </p>
       </section>
     </div>

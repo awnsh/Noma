@@ -1,62 +1,65 @@
 import { useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion'
-import Stage, { Legend } from './Stage'
+import KeyFit, { type Fit } from './KeyFit'
 
 
 /**
- * Why Noma is different, in three visual beats (2026-11-12, reworked
- * 2026-12-17 for the switchable feel). The hero makes the claim (tactile
- * for typing, linear for games); these show how:
- *   1. inside: a sensor under every key, and a switchable magnet beside it
- *   2. the Feel key: one press flips every magnet (rendered pair, magnet on
- *      and off). Replaced the switch-press animation.
- *   3. then it tunes every key to the way you type (close-up render, each key's
- *      actuation point counting from the 2.0 mm default to where you press it).
- *      Per key, not per finger: it never knows which finger pressed a key,
- *      only how that key gets pressed (the user's call, 2026-11-12).
+ * What adaptive typing means for the person typing, in three beats
+ * (2026-12-21, replacing the switchable feel). Each beat is something they
+ * would notice, never the feature's name:
+ *   1. soft presses still count
+ *   2. keys brushed by accident stay quiet
+ *   3. it keeps fitting as they change
+ * All three light up keys on the real board (KeyFit.tsx). Per key, not per
+ * finger: it never knows which finger pressed a key, only how that key gets
+ * pressed (the user's call, 2026-11-12).
  *
  * On large screens the section pins and scroll moves through the beats,
  * crossfading copy and visual together. On phones and tablets (and before
  * hydration) the beats simply stack, which is sturdier than pinning there.
  */
 
-const INSIDE = [
-  { n: 1, title: 'Keycaps', body: 'Printed legends, one orange Feel key.' },
-  { n: 2, title: 'Magnetic switches', body: 'A small magnet rides in every key.' },
-  { n: 3, title: 'Feel magnets', body: 'One beside every switch. It makes the bump.' },
-  { n: 4, title: 'A sensor per key', body: 'Reads the press the whole way down.' },
-  { n: 5, title: 'Aluminium case', body: 'A solid, quiet base.' },
-]
-
-type Beat = { eyebrow: string; title: string; body: ReactNode; extra?: ReactNode }
+type Beat = { eyebrow: string; title: string; body: ReactNode; fit: Fit; alt: string; note: string }
 
 const BEATS: Beat[] = [
   {
-    eyebrow: '01 · Inside',
-    title: 'Two magnets at every key.',
-    body: 'A sensor under each key reads its magnet the whole way down, so every key knows how far it went. Beside it sits a second, switchable magnet. That one decides how the key feels.',
-    extra: <Legend items={INSIDE} className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4" />,
-  },
-  {
-    eyebrow: '02 · Feel',
-    title: 'One key changes how every key feels.',
+    eyebrow: '01 · Soft presses',
+    title: 'Press softly. It still types.',
     body: (
       <>
-        Switched on, the side magnet pulls on the switch and gives each key a real tactile bump, felt on the key you
-        press. Switched off, every key is smooth and linear. Press the Feel key to flip all of them at once.{' '}
-        <span className="text-ink">No switches to swap. Nothing moves.</span>
+        Some keys never get a full press, like the ones your little fingers reach for. Noma notices which ones and
+        makes them answer sooner. <span className="text-ink">Fewer missing letters to go back for.</span>
       </>
     ),
+    fit: 'soft',
+    alt: 'Concept render of the Noma keyboard from above, with Q, W, A, S, Z and P lit orange: the keys that now answer sooner.',
+    note: 'Orange keys now answer to a lighter press.',
   },
   {
-    eyebrow: '03 · Learning',
-    title: 'Then it tunes every key to the way you type.',
+    eyebrow: '02 · Stray touches',
+    title: 'Brush a key. Nothing happens.',
     body: (
       <>
-        It learns how you actually press each key, whichever finger you use, and moves that key’s actuation point to match.{' '}
-        <span className="text-ink">Fewer missed keys. Fewer accidental ones.</span> Nothing to set up.
+        Reach for one letter and it’s easy to catch the one beside it. Noma learns which keys you clip by accident and
+        asks for a firmer press there. <span className="text-ink">Fewer letters you never meant to type.</span>
       </>
     ),
+    fit: 'brush',
+    alt: 'Concept render of the Noma keyboard from above, with R, G, H, B and N outlined in white: the keys that now need a firmer press.',
+    note: 'White keys now wait for a firmer press.',
+  },
+  {
+    eyebrow: '03 · Over time',
+    title: 'The longer you type, the closer it fits.',
+    body: (
+      <>
+        Cold hands, a new desk, the end of a long week: how you type changes. Noma keeps adjusting in small steps you
+        never have to think about. <span className="text-ink">No settings, no test to take, no app.</span>
+      </>
+    ),
+    fit: 'all',
+    alt: 'Concept render of the Noma keyboard from above, with every letter key lit and showing its own setting.',
+    note: 'Every key ends up set for you, and no two people’s boards end up the same.',
   },
 ]
 
@@ -74,47 +77,14 @@ function useIsLarge() {
 }
 
 function Visual({ i, active }: { i: number; active: boolean }) {
-  if (i === 0)
-    return (
-      <Stage
-        name="feel-layers"
-        alt="Concept render, exploded view of the Noma keyboard: printed charcoal keycaps with one orange Feel key, a plate of magnetic switches, a layer of small copper feel magnets, one beside every switch, a sensor board, and the aluminium case."
-        markers={[
-          { n: 1, x: 87, y: 17 },
-          { n: 2, x: 88, y: 42 },
-          { n: 3, x: 88, y: 58 },
-          { n: 4, x: 88, y: 72 },
-          { n: 5, x: 90, y: 86 },
-        ]}
-      />
-    )
-  if (i === 1)
-    return (
-      <div>
-        <Stage
-          name="feel-onoff"
-          alt="Concept render, two identical switches in cutaway. On the left the feel magnet beside the switch glows orange and its field reaches the steel tab on the stem: tactile. On the right the magnet is dark: linear."
-        />
-        <div className="mt-2 grid grid-cols-2 text-center text-[13px]">
-          <p className="text-accent">Feel on · tactile</p>
-          <p className="text-faint">Feel off · linear</p>
-        </div>
-      </div>
-    )
+  const b = BEATS[i]
   return (
     <div>
-      <Stage
-        name="fingers"
-        play={active}
-        alt="Concept render, close-up of four keycaps side by side. Above each, its actuation point moves from the shared 2.0 mm default to a depth tuned to how that key is actually pressed."
-        depths={[
-          { x: 15.6, y: 24, from: 2, mm: 1.0, caption: 'A', accent: true },
-          { x: 38.8, y: 26.5, from: 2, mm: 1.2, caption: 'S' },
-          { x: 61.8, y: 30.5, from: 2, mm: 1.4, caption: 'D' },
-          { x: 84.8, y: 34.5, from: 2, mm: 1.5, caption: 'F' },
-        ]}
-      />
-      <p className="mt-2 text-center text-[13px] text-faint">Every key starts at 2.0 mm. Each one settles where you actually press it.</p>
+      <KeyFit fit={b.fit} active={active} alt={b.alt} />
+      <p className="mt-4 text-center text-[13px] text-faint">
+        {b.note}
+        <span className="hidden sm:inline"> Numbers show how far down each key types, in mm.</span>
+      </p>
     </div>
   )
 }
@@ -127,7 +97,6 @@ function Copy({ beat, index }: { beat: Beat; index: number }) {
         {beat.title}
       </h2>
       <p className="mt-5 max-w-[38ch] text-pretty text-[17px] leading-relaxed text-muted">{beat.body}</p>
-      {beat.extra}
       <span className="sr-only">Step {index + 1} of {BEATS.length}</span>
     </div>
   )
