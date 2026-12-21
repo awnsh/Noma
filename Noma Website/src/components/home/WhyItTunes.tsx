@@ -1,40 +1,43 @@
 import Reveal from '../ui/Reveal'
-import Stage from './Stage'
+import Stage, { Legend } from './Stage'
 
 /**
- * 2026-12-17: now "Why one keyboard". Leads with the two-keyboard problem
- * (magnetic boards are almost all linear, so people keep a tactile board
- * for typing), then the tuning. Before that:
- * "Why it tunes itself" (2026-11-13): answers what self-adjusting
- * actuation is actually for, after the Overview has shown the two
- * outcomes. Three reasons a learned setting beats a manual one, who it
- * helps most, and the honest note that the share of mistakes it can fix
- * is being measured in public before any number gets claimed.
+ * "Why it's different" (2026-12-21). Other magnetic keyboards can be set key
+ * by key too, but the owner has to do it; Noma does it for them. That is the
+ * difference, so it leads. Then the sensor that makes it possible, the
+ * design, who it's for, and the honest note that the share of mistakes it
+ * fixes gets measured in public before any number is claimed.
  */
 
 const REASONS = [
   {
     n: '01',
-    title: 'Put the second keyboard away',
-    body: 'Magnetic keyboards are fast for games, but almost all of them are linear, and long typing on them can feel mushy and invite stray presses. So people keep a tactile board beside them. Noma is both.',
+    title: 'It does the settings for you',
+    body: 'Some keyboards let you set how far each key travels before it types. You open an app and guess, dozens of times. Noma works it out as you go.',
   },
   {
     n: '02',
-    title: 'A bump you feel on the key',
-    body: 'Not a buzz in the case. In tactile mode each key pushes back the moment it registers, so your finger knows it landed and can stop pressing.',
+    title: 'It fits you, not the average',
+    body: 'Most keyboards ask for the same press everywhere. But you don’t hit A the way you hit the space bar, and nobody else hits it quite like you.',
   },
   {
     n: '03',
-    title: 'No numbers to guess',
-    body: 'Magnetic keyboards already let you set every key by hand. Almost nobody does, because there’s no way to know the right depth for your pinky. Noma works it out from how you type.',
+    title: 'It’s yours, and it stays yours',
+    body: 'What it learns lives in the keyboard. Move to a new computer and it already knows your hands.',
   },
 ]
 
+const DESIGN = [
+  { n: 1, title: 'The slash', body: 'Slide a finger along it for volume. Its light shows the battery.' },
+  { n: 2, title: 'The mark', body: 'Engraved into the metal, not printed on it.' },
+  { n: 3, title: 'The orange key', body: 'One press moves you to your other computer.' },
+]
+
 const FOR = [
-  { title: 'Gamers who work', body: 'Linear for the match, tactile for the essay after.' },
-  { title: 'Writers and coders', body: 'A bump on every key through long days of typing.' },
-  { title: 'Shared desks', body: 'One person likes tactile, one likes linear. One key.' },
-  { title: 'The undecided', body: 'Not sure which you like? Try both on the same board.' },
+  { title: 'Long days at a desk', body: 'Emails, docs and messages, with fewer fixes along the way.' },
+  { title: 'Writers and students', body: 'Stay on the sentence, not on the last typo.' },
+  { title: 'Light typists', body: 'You shouldn’t have to press harder to be heard.' },
+  { title: 'Laptop converts', body: 'Slim and low, with real mechanical keys underneath.' },
 ]
 
 export default function WhyItTunes() {
@@ -42,25 +45,10 @@ export default function WhyItTunes() {
     <section className="border-t border-line">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-8 sm:py-32">
         <Reveal className="mx-auto max-w-3xl text-center">
-          <p className="label-xs text-accent">Why one keyboard</p>
+          <p className="label-xs text-accent">Why it’s different</p>
           <h2 className="font-wide mx-auto mt-4 max-w-[18ch] text-balance text-[clamp(1.9rem,5vw,3.75rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-ink">
-            Most people pick one feel. Most people need two.
+            You’ve been adjusting to your keyboard. Switch places.
           </h2>
-          <p className="mx-auto mt-5 max-w-[46ch] text-pretty text-[clamp(1rem,1.3vw,1.15rem)] leading-relaxed text-muted">
-            Games want a fast, smooth press. Long typing wants a bump. Noma gives you both, then tunes every key to
-            your hands.
-          </p>
-        </Reveal>
-
-        <Reveal className="-mx-4 mt-10 sm:-mx-8 sm:mt-16">
-          <Stage
-            name="feel-curve"
-            alt="Concept render: from a keycap, a glowing orange line rises to a bump, dips and climbs gently, showing how a tactile key pushes back. A plain grey rod below rises steadily with no bump, showing linear."
-          />
-          <p className="mt-1 text-center text-[13px] text-faint">
-            How hard a key pushes back as you press it. <span className="text-accent">Orange: tactile, with the bump.</span>{' '}
-            Grey: linear.
-          </p>
         </Reveal>
 
         <div className="mt-10 grid gap-8 sm:mt-20 md:grid-cols-3 md:gap-10">
@@ -74,6 +62,36 @@ export default function WhyItTunes() {
             </Reveal>
           ))}
         </div>
+
+        <Reveal className="-mx-4 mt-14 sm:mx-0 sm:mt-24">
+          <Stage
+            name="low-switches"
+            fade={false}
+            alt="Concept render, close-up of three low magnetic switches with orange stems and clear housings, their keycaps lifted off."
+          />
+          <p className="mx-auto mt-2 max-w-[52ch] text-pretty px-4 text-center text-[15px] leading-relaxed text-muted">
+            <span className="text-ink">How it knows.</span> A small magnet moves with every key and a sensor reads it all
+            the way down. An ordinary switch only knows pressed or not pressed.
+          </p>
+        </Reveal>
+
+        <Reveal className="mt-14 border-t border-line pt-14 sm:mt-28 sm:pt-20">
+          <h2 className="font-wide mx-auto max-w-[18ch] text-balance text-center text-[clamp(1.7rem,4vw,3rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-ink">
+            One corner does the work.
+          </h2>
+          <Stage
+            name="low-corner"
+            fade={false}
+            className="mx-auto mt-6 max-w-4xl"
+            alt="Concept render, close-up of the sliced corner of the Noma keyboard: a glass strip with a thin line of light, the engraved Noma mark, and the orange key."
+            markers={[
+              { n: 1, x: 93, y: 20 },
+              { n: 2, x: 77, y: 27 },
+              { n: 3, x: 95, y: 62 },
+            ]}
+          />
+          <Legend items={DESIGN} className="mx-auto mt-10 grid max-w-4xl gap-x-8 gap-y-6 sm:grid-cols-3" />
+        </Reveal>
 
         <Reveal className="mt-14 border-t border-line pt-8 sm:mt-28 sm:pt-10">
           <p className="label-xs text-faint">Made for</p>
@@ -89,12 +107,11 @@ export default function WhyItTunes() {
 
         <Reveal className="mx-auto mt-12 max-w-2xl text-center sm:mt-20">
           <p className="text-pretty text-[clamp(1.05rem,1.6vw,1.25rem)] font-medium leading-snug text-ink">
-            Does the bump feel like a real tactile switch? That’s the first test.
+            How many mistakes will it catch? We’re finding out.
           </p>
           <p className="mx-auto mt-3 max-w-[48ch] text-pretty text-[15px] leading-relaxed text-muted">
-            The switchable feel is a working idea, not a finished product. It gets tested against real tactile switches
-            in blind trials, and how many mistakes the tuning fixes gets measured on real typing. Both results get
-            shared, whatever they are.
+            It gets measured on real people typing, and the result gets shared, whatever it is. Until then, you won’t
+            see a number here.
           </p>
         </Reveal>
       </div>

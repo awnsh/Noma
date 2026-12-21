@@ -9,10 +9,10 @@ import Reveal from '../ui/Reveal'
  */
 
 const POINTS = [
-  { title: 'Two feels, one key', body: 'Tactile or linear on every switch, from the Feel key.' },
-  { title: 'Tuned to how you type', body: 'Each key’s actuation point moves to where you actually press it.' },
-  { title: 'Just a keyboard', body: 'Plug it in and type on any computer. No app needed.' },
-  { title: 'Yours, and private', body: 'It learns on the keyboard. No account, no subscription.' },
+  { title: 'Nothing to learn', body: 'You type the way you always have. The keyboard does the adjusting.' },
+  { title: 'Nothing to set up', body: 'No depths to pick, no profiles to build, no app to install.' },
+  { title: 'Works with any computer', body: 'It learns on the keyboard, so it comes with you.' },
+  { title: 'Yours, and private', body: 'What you type stays with you. No account, no subscription.' },
 ]
 
 export default function Overview() {
@@ -20,13 +20,13 @@ export default function Overview() {
     <section className="border-t border-line">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-8 sm:py-32">
         <Reveal className="mx-auto max-w-3xl text-center">
-          <p className="label-xs text-accent">The result</p>
+          <p className="label-xs text-accent">What you notice</p>
           <h2 className="font-wide mx-auto mt-4 max-w-[16ch] text-balance text-[clamp(1.9rem,5vw,3.75rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-ink">
-            Fewer missed keys. Fewer accidental ones.
+            Less Backspace. More getting it down.
           </h2>
           <p className="mx-auto mt-5 max-w-[46ch] text-pretty text-[clamp(1rem,1.3vw,1.15rem)] leading-relaxed text-muted">
-            The same press can be right for one key and wrong for another. Tuned key by key, your keyboard stops
-            guessing.
+            Every small mistake breaks your train of thought. Noma goes after the two that aren’t really yours: the
+            letter that didn’t register, and the one you never meant to press.
           </p>
         </Reveal>
 

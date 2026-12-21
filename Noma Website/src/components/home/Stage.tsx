@@ -11,16 +11,10 @@ import { useEffect, useRef, type ReactNode } from 'react'
 
 /** Published sizes (see design/renders for the full-size originals and crops). */
 const IMAGES = {
-  profile: { w: 1536, h: 630, sm: 960, sizes: '100vw' },
-  layers: { w: 1536, h: 864, sm: 960, sizes: '(min-width: 1200px) 1200px, 100vw' },
-  switch: { w: 640, h: 864, sm: 420, sizes: '(min-width: 1024px) 480px, 90vw' },
-  fingers: { w: 1536, h: 560, sm: 960, sizes: '(min-width: 1024px) 760px, 100vw' },
-  // switchable feel (2026-12-17), originals in design/renders/switchable-feel
-  'feel-hero': { w: 1536, h: 864, sm: 960, sizes: '(min-width: 1200px) 1200px, 100vw' },
-  'feel-layers': { w: 1536, h: 864, sm: 960, sizes: '(min-width: 1200px) 1200px, 100vw' },
-  'feel-onoff': { w: 1536, h: 864, sm: 960, sizes: '(min-width: 1024px) 760px, 100vw' },
-  'feel-curve': { w: 1536, h: 864, sm: 960, sizes: '(min-width: 1200px) 1100px, 100vw' },
-  'feel-key': { w: 1536, h: 864, sm: 960, sizes: '(min-width: 1200px) 1000px, 100vw' },
+  // low-profile 65% (2026-12-21), originals in design/renders/noma-low-*
+  'low-top': { w: 2400, h: 849, sm: 1200, sizes: '(min-width: 1200px) 1200px, 100vw' },
+  'low-corner': { w: 1536, h: 863, sm: 900, sizes: '(min-width: 1200px) 1000px, 100vw' },
+  'low-switches': { w: 1536, h: 863, sm: 900, sizes: '(min-width: 1200px) 1000px, 100vw' },
 } as const
 
 export type Marker = { n: number; x: number; y: number }
@@ -31,6 +25,7 @@ export default function Stage({
   name,
   alt,
   priority = false,
+  fade = true,
   markers = [],
   depths = [],
   play,
@@ -40,6 +35,8 @@ export default function Stage({
   name: keyof typeof IMAGES
   alt: string
   priority?: boolean
+  /** Dissolve the edges into the band. Off for renders already cut out on #050505. */
+  fade?: boolean
   markers?: Marker[]
   depths?: Depth[]
   /** Depth labels count up from 0 when this turns true (or on scroll-in if omitted). */
@@ -72,7 +69,7 @@ export default function Stage({
         loading={priority ? 'eager' : 'lazy'}
         fetchPriority={priority ? 'high' : 'auto'}
         decoding="async"
-        className="render-fade absolute inset-0 h-full w-full select-none object-contain"
+        className={`${fade ? 'render-fade ' : ''}absolute inset-0 h-full w-full select-none object-contain`}
         draggable={false}
       />
 

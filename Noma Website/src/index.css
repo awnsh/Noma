@@ -285,6 +285,12 @@
   mask-image: radial-gradient(ellipse 70% 72% at 50% 50%, #000 40%, rgb(0 0 0 / 0.5) 70%, transparent 100%);
 }
 
+/* The board crop under the lit keys: runs off to the right. */
+.keys-fade {
+  -webkit-mask-image: linear-gradient(to right, #000 86%, transparent);
+  mask-image: linear-gradient(to right, #000 86%, transparent);
+}
+
 /* Single-key crops in the closing visual: dissolve the sides and the base
    into the band, like the other renders. */
 .key-fade {
