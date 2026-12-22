@@ -142,7 +142,7 @@ export default function Explainer() {
 
   if (!large) {
     return (
-      <section id="how" ref={ref} className="scroll-mt-20">
+      <section id="how" ref={ref} className="scroll-mt-9">
         {BEATS.map((beat, i) => (
           <div key={i} className={`mx-auto max-w-6xl px-4 py-16 sm:px-8 sm:py-24 ${i ? 'border-t border-line' : ''}`}>
             <Copy beat={beat} index={i} />
