@@ -3,6 +3,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import Explainer from '../components/home/Explainer'
 import Overview from '../components/home/Overview'
 import WhyItTunes from '../components/home/WhyItTunes'
+import TalkKey from '../components/home/TalkKey'
 import Stage from '../components/home/Stage'
 import { preloadStage } from '../components/home/stageImages'
 import TypeWord from '../components/home/TypeWord'
@@ -23,6 +24,7 @@ import { setHeaderTheme } from '../lib/heroTheme'
  *   Overview   the two mistakes it goes after, shown on a key
  *   WhyItTunes how it differs, the sensor, the design, who it's for, and
  *              what's still being tested before it's claimed
+ *   TalkKey    the navy key: hold it to talk, using the person's own dictation
  *   Waitlist   signup + built in public
  *
  * Kept off the page: how mistake-fixing works, specs, prices, dates,
@@ -52,14 +54,14 @@ const BOARDS = [
     label: 'Graphite',
     dot: '#2b2c2f',
     render: 'navy-top',
-    alt: 'Concept render of the Noma keyboard from above: graphite case with an aluminum edge, 67 charcoal keys with printed legends, black glass with a thin line of light set in the cut top right corner, the Noma mark engraved beside it, and one navy key below.',
+    alt: 'Concept render of the Noma keyboard from above: graphite case with an aluminum edge, 67 charcoal keys with printed legends, black glass with a thin line of light set in the cut top right corner, the Noma mark engraved beside it, and one navy key with a voice wave symbol below.',
   },
   {
     id: 'aluminum',
     label: 'Aluminum',
     dot: '#c9ccd1',
     render: 'navy-light-top',
-    alt: 'Concept render of the Noma keyboard from above: matte aluminum case, 67 white keys with printed legends, black glass with a thin line of light set in the cut top right corner, the Noma mark engraved beside it, and one navy key below.',
+    alt: 'Concept render of the Noma keyboard from above: matte aluminum case, 67 white keys with printed legends, black glass with a thin line of light set in the cut top right corner, the Noma mark engraved beside it, and one navy key with a voice wave symbol below.',
   },
 ] as const
 
@@ -157,6 +159,9 @@ export default function Home() {
 
       {/* WHY IT TUNES ITSELF: what self-adjusting actuation is for, and who */}
       <WhyItTunes />
+
+      {/* THE NAVY KEY: hold it to talk, below the tuning on purpose */}
+      <TalkKey />
 
       {/* WAITLIST + BUILD */}
       <section id="waitlist" className="scroll-mt-20 border-t border-line">

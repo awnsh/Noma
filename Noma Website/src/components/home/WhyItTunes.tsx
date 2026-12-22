@@ -30,7 +30,7 @@ const REASONS = [
 const DESIGN = [
   { n: 1, title: 'The slash', body: 'Slide a finger along it for volume. Its light shows the battery.' },
   { n: 2, title: 'The mark', body: 'Engraved into the metal, not printed on it.' },
-  { n: 3, title: 'The navy key', body: 'One press moves you to your other computer.' },
+  { n: 3, title: 'The navy key', body: 'Hold it to talk. Tap it twice to switch computers.' },
 ]
 
 const FOR = [
@@ -83,7 +83,7 @@ export default function WhyItTunes() {
             name="navy-corner"
             fade={false}
             className="mx-auto mt-6 max-w-4xl"
-            alt="Concept render, close-up of the cut corner of the graphite Noma keyboard: a strip of black glass with a thin line of light, the engraved Noma mark, and the navy key."
+            alt="Concept render, close-up of the cut corner of the graphite Noma keyboard: a strip of black glass with a thin line of light, the engraved Noma mark, and the navy key with its voice wave symbol."
             markers={[
               { n: 1, x: 88.3, y: 21 },
               { n: 2, x: 76.6, y: 27 },
