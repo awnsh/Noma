@@ -32,7 +32,7 @@ desk or on new keycaps. A setting you picked once goes stale; Noma keeps
 learning, so the tuning follows you.
 
 **Just a keyboard.** Plug it in and type on any computer. It learns on the
-board itself. No app, no account, no subscription.
+board itself. No app needed, no account, no subscription.
 
 <p align="center">
   <img src="Noma%20Website/public/media/noma-profile.webp" alt="Concept render, side view of the Noma keyboard with keys pressed to different depths." width="640">

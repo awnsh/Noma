@@ -3,7 +3,7 @@ import { motion, useInView, useReducedMotion } from 'framer-motion'
 
 /**
  * The word "type" in the hero headline, played like four keys: each letter
- * presses down in turn to a different depth, with a thin orange bar under
+ * presses down in turn to a different depth, with a thin accent bar under
  * it showing how far it went, then springs back. One letter at a time,
  * then a rest, on a loop. The letters' layout never changes (transform
  * only), so the headline doesn't reflow. Still with reduced motion, and

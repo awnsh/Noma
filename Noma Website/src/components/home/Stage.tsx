@@ -1,5 +1,6 @@
 import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from 'framer-motion'
 import { useEffect, useRef, type ReactNode } from 'react'
+import { IMAGES } from './stageImages'
 
 /**
  * A concept render placed straight onto a .band-dark section: no frame, no
@@ -8,14 +9,6 @@ import { useEffect, useRef, type ReactNode } from 'react'
  * by the page on top, positioned in % of the image, so they stay attached
  * at every width.
  */
-
-/** Published sizes (see design/renders for the full-size originals and crops). */
-const IMAGES = {
-  // low-profile 65% (2026-12-21), originals in design/renders/noma-low-*
-  'low-top': { w: 2400, h: 849, sm: 1200, sizes: '(min-width: 1200px) 1200px, 100vw' },
-  'low-corner': { w: 1536, h: 863, sm: 900, sizes: '(min-width: 1200px) 1000px, 100vw' },
-  'low-switches': { w: 1536, h: 863, sm: 900, sizes: '(min-width: 1200px) 1000px, 100vw' },
-} as const
 
 export type Marker = { n: number; x: number; y: number }
 /** A callout over a key. The value counts from `from` (default 0) to `mm`. */

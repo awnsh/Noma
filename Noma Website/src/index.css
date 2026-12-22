@@ -6,8 +6,10 @@
 
 /*
  * Keyboard-era palette (2026-11-12): warm paper and ink, one accent.
- * The accent is a signal orange used only for the things that mean
- * "this is the key depth / your setting / the one action". No gradients.
+ * Since 2026-12-22 the accent is navy, used only for the things that mean
+ * "this is the key depth / your setting". On dark it is a lighter navy, for
+ * small text, thin lines and lit keys, because true navy can't be read on
+ * black. --color-navy is the solid fill, for the one action. No gradients.
  *
  * Light is the default; dark follows the system (see the media query
  * below). Every colour utility reads a variable, so flipping the variables
@@ -21,8 +23,11 @@
   --color-ink: #151514;
   --color-muted: #57554f;
   --color-faint: #7c7973;
-  --color-accent: #e5540f;
+  --color-accent: #1d3366;
   --color-accent-ink: #ffffff;
+  --color-navy: #1d3366;
+  /* outlines of controls: buttons, fields */
+  --color-edge: #8d929c;
 
   /* Legacy tokens, still used by Privacy / Terms / Contact / Feedback /
      Uninstall. Mapped onto the new palette so those pages follow it. */
@@ -69,8 +74,10 @@
       --color-ink: #eeece6;
       --color-muted: #a8a59d;
       --color-faint: #85827b;
-      --color-accent: #ff6a21;
-      --color-accent-ink: #11110f;
+      --color-accent: #7f9de6;
+      --color-accent-ink: #050505;
+      --color-navy: #2f4f97;
+      --color-edge: #5a5d66;
       --color-error: #ff8a5c;
       --color-error-bright: #ff8a5c;
       --color-error-dim: #ff8a5c;
@@ -182,8 +189,8 @@
 
   /* The keyboard drawn to match the concept renders: a graphite aluminium
      case with a lit top edge, a recessed plate, and sculpted legend-free
-     charcoal keycaps. The top-left key is orange, as on the product; a
-     pressed key sinks and turns orange too. Shading only, no glow. */
+     charcoal keycaps. One key is navy, as on the product; a
+     pressed key sinks and turns navy too. Shading only, no glow. */
   .kb-case {
     position: relative;
     border-radius: clamp(10px, 1.6vw, 22px);
@@ -223,17 +230,17 @@
     pointer-events: none;
   }
   .key[data-accent] {
-    background: linear-gradient(180deg, #e9631c 0%, #c94c0c 100%);
+    background: linear-gradient(180deg, #2a478a 0%, #1d3366 100%);
   }
   .key[data-accent]::before {
-    background: linear-gradient(180deg, #ff7a33 0%, #ee6216 100%);
+    background: linear-gradient(180deg, #3a5cab 0%, #2f4f97 100%);
   }
   .key[data-down] {
-    background: linear-gradient(180deg, #e9631c 0%, #c94c0c 100%);
+    background: linear-gradient(180deg, #2a478a 0%, #1d3366 100%);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 1px 1px rgb(0 0 0 / 0.6);
   }
   .key[data-down]::before {
-    background: linear-gradient(180deg, #ff7a33 0%, #ee6216 100%);
+    background: linear-gradient(180deg, #3a5cab 0%, #2f4f97 100%);
   }
   .key > span {
     z-index: 1;
@@ -274,9 +281,34 @@
   --color-ink: #eeece6;
   --color-muted: #a8a59d;
   --color-faint: #85827b;
-  --color-accent: #ff6a21;
+  --color-accent: #7f9de6;
   --color-accent-ink: #050505;
+  --color-navy: #2f4f97;
+  --color-edge: #5a5d66;
   color-scheme: dark;
+  background: var(--band);
+  color: var(--color-ink);
+}
+
+/* The light twin (2026-12-22), for the hero and header while the Aluminum
+   board is showing. The band is the colour that render is shot on. The error
+   colour is the light theme's own, pinned here because this band can also
+   appear when the system is dark. */
+.band-light {
+  --band: #e4e5e9;
+  --color-paper: var(--band);
+  --color-surface: #d9dbe0;
+  --color-raised: #ffffff;
+  --color-line: #8d929c;
+  --color-ink: #16181d;
+  --color-muted: #4d525c;
+  --color-faint: #5b606a;
+  --color-accent: #1d3366;
+  --color-accent-ink: #ffffff;
+  --color-navy: #1d3366;
+  --color-edge: #8d929c;
+  --color-error: #c2410c;
+  color-scheme: light;
   background: var(--band);
   color: var(--color-ink);
 }

@@ -63,7 +63,7 @@ export default function KeyFit({ fit, active, alt }: { fit: Fit; active: boolean
               key={k}
               aria-hidden
               className={`tnum absolute flex items-start justify-end rounded-[4px] border p-[3px] text-[11px] font-semibold leading-none sm:rounded-md sm:p-1.5 ${
-                firmer ? 'border-ink/70 bg-ink/10 text-ink' : 'border-accent bg-accent/20 text-accent'
+                firmer ? 'border-ink/70 bg-ink/10 text-ink' : 'border-accent bg-accent/20 text-ink'
               }`}
               style={{
                 left: `${((row.x + i * PITCH - VIEW.x) / VIEW.w) * 100}%`,
