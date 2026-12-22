@@ -52,14 +52,14 @@ const BOARDS = [
     label: 'Graphite',
     dot: '#2b2c2f',
     render: 'navy-top',
-    alt: 'Concept render of the Noma keyboard from above: graphite case with an aluminum edge, 67 charcoal keys with printed legends, navy glass set in the cut top right corner, the Noma mark engraved beside it, and one navy key below.',
+    alt: 'Concept render of the Noma keyboard from above: graphite case with an aluminum edge, 67 charcoal keys with printed legends, black glass with a thin line of light set in the cut top right corner, the Noma mark engraved beside it, and one navy key below.',
   },
   {
     id: 'aluminum',
     label: 'Aluminum',
     dot: '#c9ccd1',
     render: 'navy-light-top',
-    alt: 'Concept render of the Noma keyboard from above: matte aluminum case, 67 white keys with printed legends, navy glass set in the cut top right corner, the Noma mark engraved beside it, and one navy key below.',
+    alt: 'Concept render of the Noma keyboard from above: matte aluminum case, 67 white keys with printed legends, black glass with a thin line of light set in the cut top right corner, the Noma mark engraved beside it, and one navy key below.',
   },
 ] as const
 

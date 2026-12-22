@@ -83,7 +83,7 @@ export default function WhyItTunes() {
             name="navy-corner"
             fade={false}
             className="mx-auto mt-6 max-w-4xl"
-            alt="Concept render, close-up of the cut corner of the graphite Noma keyboard: a strip of navy glass beside an aluminum edge, the engraved Noma mark, and the navy key."
+            alt="Concept render, close-up of the cut corner of the graphite Noma keyboard: a strip of black glass with a thin line of light, the engraved Noma mark, and the navy key."
             markers={[
               { n: 1, x: 88.3, y: 21 },
               { n: 2, x: 76.6, y: 27 },
