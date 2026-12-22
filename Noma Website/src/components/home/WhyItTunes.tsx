@@ -30,7 +30,7 @@ const REASONS = [
 const DESIGN = [
   { n: 1, title: 'The slash', body: 'Slide a finger along it for volume. Its light shows the battery.' },
   { n: 2, title: 'The mark', body: 'Engraved into the metal, not printed on it.' },
-  { n: 3, title: 'The orange key', body: 'One press moves you to your other computer.' },
+  { n: 3, title: 'The navy key', body: 'One press moves you to your other computer.' },
 ]
 
 const FOR = [
@@ -65,9 +65,9 @@ export default function WhyItTunes() {
 
         <Reveal className="-mx-4 mt-14 sm:mx-0 sm:mt-24">
           <Stage
-            name="low-switches"
+            name="navy-switches"
             fade={false}
-            alt="Concept render, close-up of three low magnetic switches with orange stems and clear housings, their keycaps lifted off."
+            alt="Concept render, close-up of three low magnetic switches with navy stems and clear housings, their keycaps lifted off."
           />
           <p className="mx-auto mt-2 max-w-[52ch] text-pretty px-4 text-center text-[15px] leading-relaxed text-muted">
             <span className="text-ink">How it knows.</span> A small magnet moves with every key and a sensor reads it all
@@ -80,14 +80,14 @@ export default function WhyItTunes() {
             One corner does the work.
           </h2>
           <Stage
-            name="low-corner"
+            name="navy-corner"
             fade={false}
             className="mx-auto mt-6 max-w-4xl"
-            alt="Concept render, close-up of the sliced corner of the Noma keyboard: a glass strip with a thin line of light, the engraved Noma mark, and the orange key."
+            alt="Concept render, close-up of the cut corner of the graphite Noma keyboard: a strip of navy glass beside an aluminum edge, the engraved Noma mark, and the navy key."
             markers={[
-              { n: 1, x: 93, y: 20 },
-              { n: 2, x: 77, y: 27 },
-              { n: 3, x: 95, y: 62 },
+              { n: 1, x: 88.3, y: 21 },
+              { n: 2, x: 76.6, y: 27 },
+              { n: 3, x: 90.6, y: 62 },
             ]}
           />
           <Legend items={DESIGN} className="mx-auto mt-10 grid max-w-4xl gap-x-8 gap-y-6 sm:grid-cols-3" />

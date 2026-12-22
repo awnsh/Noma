@@ -10,7 +10,7 @@ import Reveal from '../ui/Reveal'
 
 const POINTS = [
   { title: 'Nothing to learn', body: 'You type the way you always have. The keyboard does the adjusting.' },
-  { title: 'Nothing to set up', body: 'No depths to pick, no profiles to build, no app to install.' },
+  { title: 'Nothing to set up', body: 'No depths to pick, no profiles to build, no app needed.' },
   { title: 'Works with any computer', body: 'It learns on the keyboard, so it comes with you.' },
   { title: 'Yours, and private', body: 'What you type stays with you. No account, no subscription.' },
 ]

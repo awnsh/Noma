@@ -8,7 +8,7 @@ import { motion, useInView, useReducedMotion } from 'framer-motion'
  * stopped. Actuation points are lines in space at their true height
  * against the key: a line the key has passed means the key typed, a line
  * it never reached means it didn't. When the panel comes into view the
- * orange "yours" line slides from the shared default to the tuned point,
+ * accent "yours" line slides from the shared default to the tuned point,
  * and the verdict flips with it.
  *
  * Geometry: in the source render a key at rest would sit at y 307.7 px and

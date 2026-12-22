@@ -84,7 +84,7 @@ export default function WaitlistForm({
   }
 
   return (
-    <div className={`w-full max-w-md ${align}`}>
+    <div className={`w-full max-w-[460px] ${align}`}>
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-2 sm:flex-row">
         <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
         <label htmlFor={`${id}-email`} className="sr-only">
@@ -104,14 +104,14 @@ export default function WaitlistForm({
             setEmail(e.target.value)
             if (status === 'error') setStatus('idle')
           }}
-          className={`h-12 w-full min-w-0 rounded-full border bg-raised px-5 text-[15px] text-ink outline-none transition-colors placeholder:text-faint focus:border-ink ${
-            status === 'error' ? 'border-error' : 'border-line'
+          className={`h-[50px] w-full min-w-0 rounded-full border bg-raised px-5 text-[15px] text-ink outline-none transition-colors placeholder:text-faint focus:border-ink ${
+            status === 'error' ? 'border-error' : 'border-edge'
           }`}
         />
         <button
           type="submit"
           disabled={status === 'loading'}
-          className="h-12 shrink-0 rounded-full bg-ink px-6 text-[15px] font-semibold text-paper transition-[transform,opacity] duration-150 hover:opacity-90 active:translate-y-px disabled:opacity-60"
+          className="h-[50px] shrink-0 rounded-full bg-navy px-10 text-[15px] font-semibold text-white transition-[transform,opacity] duration-150 hover:opacity-90 active:translate-y-px disabled:opacity-60"
         >
           {status === 'loading' ? 'Joining…' : submitLabel}
         </button>
@@ -132,7 +132,7 @@ export default function WaitlistForm({
         )}
       </AnimatePresence>
 
-      <p className="mt-3 text-sm text-faint">Occasional build updates. No spam, unsubscribe anytime.</p>
+      <p className="mt-3 text-sm text-muted">Occasional build updates. No spam, unsubscribe anytime.</p>
     </div>
   )
 }

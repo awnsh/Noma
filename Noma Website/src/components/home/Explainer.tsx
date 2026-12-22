@@ -32,8 +32,8 @@ const BEATS: Beat[] = [
       </>
     ),
     fit: 'soft',
-    alt: 'Concept render of the Noma keyboard from above, with Q, W, A, S, Z and P lit orange: the keys that now answer sooner.',
-    note: 'Orange keys now answer to a lighter press.',
+    alt: 'Concept render of the Noma keyboard from above, with Q, W, A, S, Z and P lit blue: the keys that now answer sooner.',
+    note: 'Blue keys now answer to a lighter press.',
   },
   {
     eyebrow: '02 · Stray touches',
@@ -54,7 +54,7 @@ const BEATS: Beat[] = [
     body: (
       <>
         Cold hands, a new desk, the end of a long week: how you type changes. Noma keeps adjusting in small steps you
-        never have to think about. <span className="text-ink">No settings, no test to take, no app.</span>
+        never have to think about. <span className="text-ink">No settings to learn, no test to take, no app needed.</span>
       </>
     ),
     fit: 'all',
