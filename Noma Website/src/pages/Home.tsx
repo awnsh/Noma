@@ -80,7 +80,7 @@ export default function Home() {
     if (!light) return
     const sync = () => {
       const bottom = heroRef.current?.getBoundingClientRect().bottom ?? 0
-      setHeaderTheme(bottom > 36 ? 'light' : 'dark') // 36: middle of the header
+      setHeaderTheme(bottom > 40 ? 'light' : 'dark') // about the middle of the header
     }
     sync()
     window.addEventListener('scroll', sync, { passive: true })
