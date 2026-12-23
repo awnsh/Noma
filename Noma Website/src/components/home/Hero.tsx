@@ -27,7 +27,7 @@ export default function Hero() {
         </h1>
         <div className="hero-ask">
           <p className="text-balance text-[18px] font-medium leading-snug text-ink lg:text-[20px]">
-            Every key adjusts to the way you press it.
+            It adjusts to your touch and fixes your typos.
           </p>
           <div className="hero-form">
             <WaitlistForm />

@@ -12,7 +12,7 @@ const QA = [
   { q: 'Can I open it?', a: 'Yes, with a screwdriver. Take it apart to clean it or swap a part.' },
   { q: 'Where does what I type go?', a: 'Nowhere but your computer. There’s no account and no subscription.' },
   { q: 'Is it a real product yet?', a: 'It’s a prototype in development. The pictures here are concept renders, and features may change before it’s finished.' },
-  { q: 'Does it catch every mistake?', a: 'No. It hasn’t been measured on real people yet. When it has, the result goes here.' },
+  { q: 'Does autocorrect catch every mistake?', a: 'No. It hasn’t been measured on real people yet. When it has, the result goes here.' },
 ]
 
 /** Plain questions and answers, all open, plus who makes it. */
