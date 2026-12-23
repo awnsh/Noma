@@ -5,14 +5,17 @@ import { useHeaderBand } from '../../lib/heroTheme'
 import { BODY, H2, WRAP } from './styles'
 
 const QA = [
+  { q: 'Who is it for?', a: 'Anyone who types at a desk for a good part of the day: work, school, emails, messages. You don’t need to know anything about keyboards.' },
+  { q: 'Can’t an app do this?', a: 'An app can fix a word after you type it. It can’t make a key lighter for your little finger, because an ordinary keyboard only says that a key went down.' },
   { q: 'How does it know how I type?', a: 'A small magnet moves with every key and a sensor reads it all the way down. An ordinary switch only knows pressed or not pressed.' },
   { q: 'Do I need to install anything?', a: 'No. Connect it and type the way you always have. The adjusting happens on the keyboard itself, so it comes with you to any computer.' },
   { q: 'Will it feel strange at first?', a: 'It starts out like a normal keyboard and changes in small steps. There’s no test to take and there are no settings to pick.' },
   { q: 'What does it connect to?', a: 'Any computer, wirelessly or with a cable at the back. Tap the navy key twice to switch between two of them.' },
-  { q: 'Can I open it?', a: 'Yes, with a screwdriver. Take it apart to clean it or swap a part.' },
+  { q: 'Why not buy a cheaper one?', a: 'If you only type now and then, a cheaper one is fine. If you type all day, it’s the part of your desk you touch the most. Noma is designed to fit you better over time and to be repaired, not thrown away.' },
+  { q: 'What if a part wears out?', a: 'Undo the screws and swap it. The switches, keycaps and battery all come out, with nothing to solder.' },
   { q: 'Where does what I type go?', a: 'Nowhere but your computer. There’s no account and no subscription.' },
   { q: 'Is it a real product yet?', a: 'It’s a prototype in development. The pictures here are concept renders, and features may change before it’s finished.' },
-  { q: 'Does autocorrect catch every mistake?', a: 'No. It hasn’t been measured on real people yet. When it has, the result goes here.' },
+  { q: 'Does autocorrect catch every mistake?', a: 'No. It’s there for clear slips. Press backspace to undo a change, or turn it off. It hasn’t been measured on real people yet.' },
 ]
 
 /** Plain questions and answers, all open, plus who makes it. */

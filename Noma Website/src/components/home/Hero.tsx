@@ -27,7 +27,7 @@ export default function Hero() {
         </h1>
         <div className="hero-ask">
           <p className="text-balance text-[18px] font-medium leading-snug text-ink lg:text-[20px]">
-            It adjusts to your touch and fixes your typos.
+            <span className="inline-block">Made for typing all day.</span> <span className="inline-block">Every key fits you.</span>
           </p>
           <div className="hero-form">
             <WaitlistForm />

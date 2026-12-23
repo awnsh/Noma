@@ -409,7 +409,7 @@
 
 .show-line { font-size: clamp(1.7rem, 3.3vw, 3.4rem); line-height: 1.15; letter-spacing: -0.03em; min-height: 2.3em; text-wrap: balance; overflow-wrap: anywhere; }
 @media (min-width: 1024px) { .show-line { min-height: 1.15em; } }
-/* A slip shows for a blink, then the right letter is there. */
+/* A slip stays until the space after its word, then the right letter is there. */
 .fix-letter { position: relative; display: inline-block; }
 .fix-right { color: #1746b8; animation: fix-in 160ms steps(1); }
 .fix-slip { position: absolute; left: 0; top: 0; color: var(--color-error); visibility: hidden; animation: fix-out 160ms steps(1); }

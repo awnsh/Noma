@@ -8,14 +8,6 @@ import { WRAP } from './styles'
 
 const SHOWS: readonly { keys: string; line: string; meant?: string; title: string; body: string }[] = [
   {
-    keys: '',
-    // the fingers hit the key next door; `meant` is what lands
-    line: 'Runnimg late, savr me a seat.',
-    meant: 'Running late, save me a seat.',
-    title: 'Autocorrect, built in',
-    body: 'Hit the wrong key and the right letter lands instantly.',
-  },
-  {
     keys: 'qazpws',
     line: 'Quick pizza, then we sign the papers.',
     title: 'Light presses count',
@@ -28,10 +20,18 @@ const SHOWS: readonly { keys: string; line: string; meant?: string; title: strin
     body: 'Keys you clip by mistake wait for a firmer press.',
   },
   {
+    keys: '',
+    // the fingers hit the key next door; `meant` is what is there after the space
+    line: 'Runnimg late, savr me a seat.',
+    meant: 'Running late, save me a seat.',
+    title: 'Clear slips get fixed',
+    body: 'Autocorrect is built in. It tidies the word when you press space.',
+  },
+  {
     keys: 'qwertyuiopasdfghjklzxcvbnm',
     line: 'Sent the last chapter. Taking a few quiet weeks.',
-    title: 'It keeps up with you',
-    body: 'Cold hands, long days. The keys follow in small steps.',
+    title: 'It gets better with use',
+    body: 'The keys keep learning in small steps, so the fit gets closer.',
   },
 ]
 
@@ -66,7 +66,7 @@ function useOwnTyping(on: boolean) {
   return { text, down, clear: () => setText('') }
 }
 
-/** The product at work: a line gets typed, the keys go down, slips are put right as they land, and the keys that needed it change and stay changed. */
+/** The product at work: a line gets typed, the keys go down, slips are put right at the space, and the keys that needed it change and stay changed. */
 export default function Learns() {
   const reduce = useReducedMotion()
   const ref = useRef<HTMLElement>(null)

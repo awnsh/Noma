@@ -9,11 +9,15 @@ import Join from '../components/home/Join'
 import { useReadyPictures } from '../components/home/useReadyPictures'
 
 /**
- * 2026-12-23: the page sells one thing, the line. Every key types at a line,
- * and on Noma the line moves to suit the person pressing. First only the
- * keyboard, turning in the sky; then at work under a sentence, where
- * typos fix themselves, on one key you can press, and across ten. The
- * corner, the finishes and the questions follow. Pictures are concept renders; the keycap lettering is the real font.
+ * 2026-12-23: for anyone who types at a desk. The reason to buy is the thing an
+ * app can't copy: every key types at a line, and on Noma the line moves to
+ * suit the person pressing. Autocorrect is an extra, never the lead. First
+ * only the keyboard, turning in the sky; then at work under a sentence, on
+ * one key you can press, and across ten. The corner, the finishes and the questions follow. Pictures are concept renders; the keycap lettering is the real font.
+ *
+ * It should feel worth paying for because of what is true of the design: it
+ * fits better with use, it is aluminum, and worn parts come out. No promises
+ * about lifespan, warranty or resale.
  *
  * Kept off the page: how mistake-fixing works, specs, prices, dates,
  * competitors, any investor badge, any claim about customers or results.

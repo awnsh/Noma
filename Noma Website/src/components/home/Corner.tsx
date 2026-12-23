@@ -5,7 +5,7 @@ import { BODY, H2 } from './styles'
 const PARTS = [
   {
     title: 'Hold the navy key and talk.',
-    body: 'It works with the dictation app you already use, through your computer’s own mic. There’s no microphone in Noma.',
+    body: 'Say it instead of typing it. It works with the dictation app you already use, through your computer’s own mic. There’s no microphone in Noma.',
   },
   { title: 'Slide the glass for volume.', body: 'Run a finger along the cut corner and the light follows it.' },
 ] as const

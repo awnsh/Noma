@@ -12,7 +12,7 @@ export function Line({ text, n, caret = true }: { text: string; n: number; caret
   )
 }
 
-/** A line typed with slips in it: each wrong letter shows for a blink, then the one that was meant is there. */
+/** A line typed with slips in it: a wrong letter stays until the space after its word, then the one that was meant is there. */
 export function FixedLine({ hit, meant, n, caret = true }: { hit: string; meant: string; n: number; caret?: boolean }) {
   const words = meant.split(' ').map((word, i, all) => ({ word, from: all.slice(0, i).join(' ').length + (i ? 1 : 0) }))
   return (
@@ -27,7 +27,9 @@ export function FixedLine({ hit, meant, n, caret = true }: { hit: string; meant:
                 return (
                   <span key={at}>
                     {caret && at === n && <span className="caret" />}
-                    {at < n && hit[at] !== right ? (
+                    {at < n && hit[at] !== right && n <= from + word.length ? (
+                      <span>{hit[at]}</span>
+                    ) : at < n && hit[at] !== right ? (
                       <span className="fix-letter">
                         <span className="fix-right">{right}</span>
                         <span className="fix-slip">{hit[at]}</span>
