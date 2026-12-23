@@ -5,7 +5,7 @@ export const IMAGES = {
   'navy-top': { w: 2400, h: 849, sm: 1200, sizes: '(min-width: 1200px) 1200px, max(100vw, 720px)' },
   'navy-light-top': { w: 2400, h: 849, sm: 1200, sizes: '(min-width: 1200px) 1200px, max(100vw, 720px)' },
   'navy-corner': { w: 1536, h: 863, sm: 900, sizes: '(min-width: 1200px) 1000px, 100vw' },
-  'navy-switches': { w: 1536, h: 863, sm: 900, sizes: '(min-width: 1200px) 1000px, 100vw' },
+  'jade-switches': { w: 1536, h: 863, sm: 900, sizes: '(min-width: 1200px) 1000px, 100vw' },
 } as const
 
 /** Fetch a render ahead of showing it, so swapping to it doesn't flash. */

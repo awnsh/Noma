@@ -30,7 +30,7 @@ const REASONS = [
 const DESIGN = [
   { n: 1, title: 'The slash', body: 'Slide a finger along it for volume. Its light shows the battery.' },
   { n: 2, title: 'The mark', body: 'Engraved into the metal, not printed on it.' },
-  { n: 3, title: 'The navy key', body: 'Hold it to talk. Tap it twice to switch computers.' },
+  { n: 3, title: 'The navy key', body: 'Hold it to talk, with any voice dictation tool. Tap it twice to switch computers.' },
 ]
 
 const FOR = [
@@ -65,9 +65,9 @@ export default function WhyItTunes() {
 
         <Reveal className="-mx-4 mt-14 sm:mx-0 sm:mt-24">
           <Stage
-            name="navy-switches"
+            name="jade-switches"
             fade={false}
-            alt="Concept render, close-up of three low magnetic switches with navy stems and clear housings, their keycaps lifted off."
+            alt="Concept render, close-up of the Noma keyboard with three keycaps lifted off, showing low magnetic switches with pale jade housings and white stems."
           />
           <p className="mx-auto mt-2 max-w-[52ch] text-pretty px-4 text-center text-[15px] leading-relaxed text-muted">
             <span className="text-ink">How it knows.</span> A small magnet moves with every key and a sensor reads it all

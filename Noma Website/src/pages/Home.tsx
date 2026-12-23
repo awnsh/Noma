@@ -24,7 +24,7 @@ import { setHeaderTheme } from '../lib/heroTheme'
  *   Overview   the two mistakes it goes after, shown on a key
  *   WhyItTunes how it differs, the sensor, the design, who it's for, and
  *              what's still being tested before it's claimed
- *   TalkKey    the navy key: hold it to talk, using the person's own dictation
+ *   TalkKey    the navy key: hold it to talk, with any voice dictation tool
  *   Waitlist   signup + built in public
  *
  * Kept off the page: how mistake-fixing works, specs, prices, dates,

@@ -3,8 +3,8 @@ import { useInView, useReducedMotion } from 'framer-motion'
 import Reveal from '../ui/Reveal'
 
 /**
- * The navy key's first job (2026-12-22): hold it to start the dictation the
- * person already uses, then type to finish. It sits below the tuning on
+ * The navy key's first job (2026-12-22): hold it to start any voice
+ * dictation tool the person likes, then type to finish. It sits below the tuning on
  * purpose, because tuning is the reason to buy and this is the extra. The
  * keyboard has no microphone, and the page says so.
  */
@@ -46,8 +46,9 @@ export default function TalkKey() {
             <span className="block">Say the rough draft.</span> <span className="block">Type the real one.</span>
           </h2>
           <p className="mt-5 max-w-[44ch] text-pretty text-[clamp(1rem,1.3vw,1.15rem)] leading-relaxed text-muted">
-            Hold the navy key and talk. It starts the dictation you already use, through your computer’s own mic. Then
-            type to get it right.
+            Hold the navy key and talk.{' '}
+            <span className="text-ink">It works with any voice dictation tool you like,</span> through your computer’s own
+            mic. Then type to get it right.
           </p>
           <p className="mt-4 text-[15px] font-semibold text-ink">There’s no microphone in Noma.</p>
         </Reveal>
