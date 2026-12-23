@@ -6,6 +6,7 @@ import Corner from '../components/home/Corner'
 import Finishes from '../components/home/Finishes'
 import Faq from '../components/home/Faq'
 import Join from '../components/home/Join'
+import { useReadyPictures } from '../components/home/useReadyPictures'
 
 /**
  * 2026-12-23: the page sells one thing, the line. Every key types at a line,
@@ -18,6 +19,7 @@ import Join from '../components/home/Join'
  * competitors, any investor badge, any claim about customers or results.
  */
 export default function Home() {
+  useReadyPictures()
   return (
     <div className="band-dark overflow-x-clip">
       <Hero />

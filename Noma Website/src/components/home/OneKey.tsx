@@ -18,6 +18,13 @@ const DEMO = [0.48, 0.48, 0.48, 0.48, 0.48, 0.48, 0.96, 0.96, 0.96, 0.96, 0.96, 
 
 const HINT = 'Tap the key lightly a few times, then hold it.'
 
+/** What the last press did, in a line under the letters. */
+const NOTES = {
+  miss: 'Too light to type, so the line moves up.',
+  light: 'Now a light tap is enough.',
+  firm: 'Pressed all the way, so the line moves down.',
+}
+
 export default function OneKey() {
   const reduce = useReducedMotion()
   const ref = useRef<HTMLElement>(null)
@@ -29,9 +36,11 @@ export default function OneKey() {
   const hit = useRef(false)
   const held = useRef(false)
   const count = useRef(0)
+  const byHand = useRef(false)
   const [typed, setTyped] = useState<{ id: number; ok: boolean }[]>([])
   const [over, setOver] = useState(false)
   const [own, setOwn] = useState(0)
+  const [note, setNote] = useState<keyof typeof NOTES>()
 
   const add = useCallback((ok: boolean) => {
     count.current += 1
@@ -45,6 +54,8 @@ export default function OneKey() {
       hit.current = true
       setOver(true)
       add(true)
+      // a small tick in the hand, on phones that can
+      if (byHand.current) navigator.vibrate?.(8)
     }
   })
 
@@ -59,6 +70,7 @@ export default function OneKey() {
     if (!held.current) return
     held.current = false
     if (!hit.current) add(false)
+    setNote(!hit.current ? 'miss' : peak.current < 0.7 ? 'light' : 'firm')
     setOver(false)
     const now = line.get()
     const want = Math.min(0.8, Math.max(0.2, peak.current * 0.72))
@@ -77,6 +89,7 @@ export default function OneKey() {
       await wait(own ? 7000 : 900)
       while (alive) {
         const to = DEMO[i % DEMO.length]
+        byHand.current = false
         down()
         await animate(p, to, { duration: 0.17 + to * 0.1, ease: [0.3, 0, 0.3, 1] })
         if (!alive) return
@@ -100,6 +113,7 @@ export default function OneKey() {
     setOwn((n) => n + 1)
     // let the demonstration's own clean-up run before this press begins
     window.setTimeout(() => {
+      byHand.current = true
       down()
       animate(p, 1, { duration: reduce ? 0.01 : 0.6, ease: [0.05, 0.6, 0.35, 1] })
     }, 0)
@@ -125,11 +139,11 @@ export default function OneKey() {
 
   return (
     <section ref={ref} className="band-sky key-stage relative isolate overflow-hidden">
-      <div className="key-pic absolute">
+      <div className="key-pic">
         <img
           src="/media/noma-key-plate.webp"
-          srcSet="/media/noma-key-plate-sm.webp 1200w, /media/noma-key-plate.webp 2400w"
-          sizes="(min-width: 768px) 120vw, 210vw"
+          srcSet="/media/noma-key-plate-sm.webp 1200w, /media/noma-key-plate-md.webp 1640w, /media/noma-key-plate.webp 2400w"
+          sizes="(min-width: 768px) 120vw, 140vw"
           width={2400}
           height={1350}
           alt="Concept render of one Noma key from the side: a graphite cap over a smoked switch, with a small navy magnet and a spring inside it, above a sensor on the board."
@@ -146,9 +160,9 @@ export default function OneKey() {
           <motion.img src="/media/noma-key-stem.webp" alt="" draggable={false} className="absolute inset-x-0 top-0 h-full w-full" style={{ y }} />
         </div>
         <motion.div aria-hidden className="key-line absolute inset-x-[-40%] top-0" style={{ y: lineY }}>
-          <span className={`block h-[2px] bg-navy transition-transform duration-150 ${over ? 'scale-y-[2.6]' : ''}`} />
+          <span className={`block h-[3px] bg-navy md:h-[2px] transition-transform duration-150 ${over ? 'scale-y-[2.6]' : ''}`} />
           <span className="key-typed on-line">{letters}</span>
-          <span className="key-hint on-line">{HINT}</span>
+          <span className="key-hint on-line">{own && note ? NOTES[note] : HINT}</span>
         </motion.div>
         <motion.button
           type="button"
@@ -177,13 +191,13 @@ export default function OneKey() {
       <div className="key-words pointer-events-none relative">
         <h2 className={H2}>It meets your finger halfway.</h2>
         <p className={`${BODY} mt-5 max-w-[38ch] sm:text-[18px]`}>
-          Nothing types until a key crosses its line. On most keyboards that line never moves. On Noma, each key shifts its own to suit the way
-          you press.
+          A key types when it crosses its line. On most keyboards that line never moves. On Noma, it shifts to suit the way you press.
         </p>
-        <p className="key-hint in-words mt-5">{HINT}</p>
-        <p aria-hidden className="key-typed in-words mt-5">
-          {letters}
-        </p>
+      </div>
+      {/* phones: heading, text, letters, note and key follow each other down the page, so none can land on another */}
+      <div aria-hidden className="key-readout pointer-events-none relative">
+        <p className="key-typed">{letters}</p>
+        <p className="key-hint mt-3">{own && note ? NOTES[note] : HINT}</p>
       </div>
     </section>
   )

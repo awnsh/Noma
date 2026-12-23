@@ -97,6 +97,11 @@
     scroll-behavior: smooth;
   }
 
+  /* the glide sets the position itself every frame */
+  html.lenis {
+    scroll-behavior: auto;
+  }
+
   body {
     background: var(--color-paper);
     color: var(--color-ink);
@@ -361,6 +366,8 @@
 .hero-words { position: absolute; inset: 0; padding-top: 88px; --form-note: var(--color-ink); }
 .hero-title { font-size: 10.8vw; line-height: 0.98; text-wrap: balance; }
 .hero-ask > p { margin-top: 12px; max-width: 56vw; }
+@media (max-width: 379px) { .hero-ask > p { font-size: 16px; } }
+@media (max-width: 345px) { .hero-ask > p { font-size: 14px; } }
 .hero-form { position: absolute; bottom: 24px; left: 16px; right: 16px; }
 @media (min-width: 600px) {
   .hero { min-height: max(100svh, 128vw); }
@@ -385,13 +392,15 @@
 }
 
 .board { width: 100%; aspect-ratio: 2326 / 776; }
-.board-shadow { position: absolute; inset: 6% 2% 0 1%; box-shadow: 0 2.4vw 3.4vw rgb(24 38 66 / 0.5); }
-.board-key { position: absolute; opacity: 0; transition: opacity 700ms ease-out 180ms; }
-.board-key.is-lit { opacity: 1; }
+.board-shadow { position: absolute; inset: -30.93% -10.33%; background: url(/media/noma-board-shadow.webp) center / 100% 100%; }
+/* Keys that aren't lit are left out of the drawing altogether: painting them unseen held up the scroll. */
+.board-key { position: absolute; background-image: url(/media/noma-site-board-dark-tuned.webp); visibility: hidden; opacity: 0; transition: opacity 700ms ease-out 180ms, visibility 0s 880ms; }
+@media (max-width: 767px) { .board-key { background-image: url(/media/noma-site-board-dark-tuned-md.webp); } }
+.board-key.is-lit { visibility: visible; opacity: 1; transition-delay: 180ms, 0s; }
 .show-board { width: min(84vw, calc((100svh - 420px) * 3)); margin-inline: auto; }
-/* A held key: it catches the light and drops a little. */
-.board-press { position: absolute; border-radius: 6%/6%; opacity: 0; background: rgb(255 255 255 / 0.2); box-shadow: inset 0 0.35vw 0.3vw rgb(0 0 0 / 0.55); transition: opacity 240ms ease-out; }
-.board-press.is-lit { opacity: 1; transition-duration: 40ms; }
+/* A held key catches the light. A flat tint: shadows and gradients here stall the first scroll past. */
+.board-press { position: absolute; border-radius: 6%/6%; visibility: hidden; opacity: 0; background: rgb(255 255 255 / 0.2); transition: opacity 240ms ease-out, visibility 0s 240ms; }
+.board-press.is-lit { visibility: visible; opacity: 1; transition: opacity 40ms ease-out; }
 .finish-board { width: min(84vw, 1500px); aspect-ratio: 2326 / 776; margin-inline: auto; }
 @media (max-width: 767px) {
   .show-board { width: 172vw; margin-left: 4vw; }
@@ -408,28 +417,52 @@
 @keyframes caret { 50% { opacity: 0; } }
 
 /* One key from the side. The key's middle sits at 65% of the picture. */
-.key-stage { min-height: max(100svh, 660px); background: #c3d8e8; }
+.key-stage { display: flex; flex-direction: column; min-height: 100svh; background: #c3d8e8; }
 .key-pic {
-  --w: 212vw;
+  --w: max(146vw, min(212vw, 108svh));
   --l: calc(50vw - var(--w) * 0.654);
+  order: 3; position: relative; flex: none;
+  /* the top 27% of the picture is only sky, so it slides up behind the note until the key is 22px under it */
+  margin-top: calc(var(--w) * -0.1515 + 22px);
   width: var(--w); left: var(--l); bottom: 0; aspect-ratio: 16 / 9; container-type: size;
 }
 .key-plate { -webkit-mask-image: linear-gradient(transparent, #000 34%); mask-image: linear-gradient(transparent, #000 34%); }
-.key-words { padding: 88px 16px 0; }
-.key-cap { cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; }
+.key-words { padding: 72px 16px 0; }
+.key-words, .key-readout { z-index: 1; }
+.key-readout { order: 2; margin-top: auto; padding: 28px 16px 0; }
+.key-readout .key-hint { min-height: 2lh; line-height: 1.3; }
+.key-cap { cursor: pointer; touch-action: pan-y; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; }
 .key-cap:focus-visible { outline-offset: -6px; }
 .key-missed { opacity: 0.22; }
 .key-typed { display: flex; gap: 0.1em; height: 1em; font-stretch: 112%; font-weight: 600; font-size: 2.6rem; line-height: 1; color: var(--color-navy); }
 .key-hint { text-wrap: balance; font-size: 17px; font-weight: 600; color: var(--color-ink); }
 .on-line { display: none; position: absolute; left: calc(var(--w) * 0.4 - var(--l) + 48px); white-space: nowrap; }
 @media (min-width: 768px) and (min-aspect-ratio: 6/5) {
-  .key-pic { --w: max(100vw, 178svh, min(120vw, 195svh), 1175px); --l: min(0px, calc(69vw - var(--w) * 0.654)); }
+  .key-stage { display: block; }
+  .key-pic { position: absolute; margin-top: 0; --w: max(100vw, 178svh, min(120vw, 195svh), 1175px); --l: min(0px, calc(69vw - var(--w) * 0.654)); }
   .key-plate { -webkit-mask-image: none; mask-image: none; }
   .key-pic { bottom: clamp(-90px, calc(100svh - 780px), 0px); }
   .key-words { padding: 10svh 0 0 48px; width: 41vw; }
-  .in-words { display: none; }
+  .key-readout { display: none; }
   .key-typed.on-line { display: flex; bottom: 2px; height: 0.79em; line-height: 0.79em; font-size: clamp(2.8rem, 3.8vw, 4.4rem); }
   .key-hint.on-line { display: block; top: 16px; }
+}
+@media (min-width: 768px) and (max-width: 1279px) and (min-aspect-ratio: 6/5) {
+  .key-plate { -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); }
+  .key-words > p { max-width: 33vw; }
+}
+
+/* A phone on its side: words, letters and note down the left, the key on the right. */
+@media (orientation: landscape) and (max-height: 640px) {
+  .key-stage { display: block; min-height: max(100svh, 400px); }
+  .key-pic { position: absolute; margin-top: 0; --w: 110vw; --l: calc(71.6vw - var(--w) * 0.654); bottom: -5vw; }
+  .key-plate { -webkit-mask-image: linear-gradient(transparent, #000 34%); mask-image: linear-gradient(transparent, #000 34%); }
+  /* the line starts beside the words, not through them */
+  .key-line { left: calc(46vw - var(--l)); }
+  .key-words { width: 43vw; padding: 60px 0 0 max(24px, env(safe-area-inset-left)); }
+  .key-words > p { max-width: none; }
+  .key-readout { display: block; width: 43vw; margin-top: 0; padding: 20px 0 24px max(24px, env(safe-area-inset-left)); }
+  .key-typed.on-line, .key-hint.on-line { display: none; }
 }
 
 /* Ten keys from the side, at dusk. */
@@ -444,8 +477,9 @@
 
 /* The corner on the desk. */
 .corner-stage { background: #2a1c14; padding: 72px 0 80px; }
-.corner-desk { transform: scaleX(-1); filter: brightness(0.62); }
-.corner-board { width: 150vw; margin-left: calc(100vw - 150vw - 20px); filter: drop-shadow(-1.2vw 2vw 1.6vw rgb(0 0 0 / 0.6)); }
+/* The desk is darkened and the shadow drawn in the pictures: doing it live made scrolling hitch. */
+.corner-board { width: 150vw; margin-left: calc(100vw - 150vw - 20px); }
+.corner-shadow { position: absolute; inset: -15.46% -10%; background: url(/media/noma-corner-shadow.webp) center / 100% 100%; }
 .corner-words { padding: 52px 16px 0; }
 .corner-title { font-size: clamp(1.9rem, 2.7vw, 3rem); }
 .corner-key { position: absolute; left: 85.08%; top: 21.78%; width: 12.5%; height: 18.56%; background: url(/media/noma-corner-key.webp) center / 100% 100%; transition: transform 160ms ease-out, filter 160ms ease-out; }

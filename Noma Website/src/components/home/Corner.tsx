@@ -36,8 +36,8 @@ export default function Corner() {
   return (
     <section ref={ref} id="features" className="band-dark corner-stage relative isolate overflow-hidden">
       <img
-        src="/media/noma-scene-desk.webp"
-        srcSet="/media/noma-scene-desk-sm.webp 1100w, /media/noma-scene-desk.webp 2200w"
+        src="/media/noma-corner-desk.webp"
+        srcSet="/media/noma-corner-desk-sm.webp 1100w, /media/noma-corner-desk.webp 2200w"
         sizes="(min-width: 768px) 100vw, 180vw"
         width={2200}
         height={1238}
@@ -45,9 +45,10 @@ export default function Corner() {
         loading="lazy"
         decoding="async"
         draggable={false}
-        className="corner-desk absolute inset-0 -z-10 h-full w-full select-none object-cover"
+        className="absolute inset-0 -z-10 h-full w-full select-none object-cover"
       />
       <div className="corner-board relative" data-at={on ? at : undefined}>
+        <span aria-hidden className="corner-shadow" />
         <img
           src="/media/noma-corner-board.webp"
           width={1200}
@@ -56,7 +57,7 @@ export default function Corner() {
           loading="lazy"
           decoding="async"
           draggable={false}
-          className="block h-auto w-full select-none"
+          className="relative block h-auto w-full select-none"
         />
         <span aria-hidden className="corner-light" />
         <span aria-hidden className="corner-key">

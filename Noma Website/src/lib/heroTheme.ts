@@ -7,7 +7,11 @@ export type HeaderTheme = 'dark' | 'sky'
 let theme: HeaderTheme = 'dark'
 const listeners = new Set<() => void>()
 
-function setHeaderTheme(next: HeaderTheme) {
+// the sections under the header right now: two at once for a moment, where one hands over to the next
+const under: { band: HeaderTheme }[] = []
+
+function update() {
+  const next = under.at(-1)?.band ?? 'dark'
   if (next === theme) return
   theme = next
   listeners.forEach((l) => l())
@@ -15,12 +19,17 @@ function setHeaderTheme(next: HeaderTheme) {
 
 /** A section calls this to colour the header while it is the one under it. */
 export function useHeaderBand(ref: RefObject<HTMLElement | null>, band: HeaderTheme) {
-  const under = useInView(ref, { margin: '0px 0px -96% 0px' })
+  const inside = useInView(ref, { margin: '0px 0px -96% 0px' })
   useEffect(() => {
-    if (!under) return
-    setHeaderTheme(band)
-    return () => setHeaderTheme('dark')
-  }, [under, band])
+    if (!inside) return
+    const me = { band }
+    under.push(me)
+    update()
+    return () => {
+      under.splice(under.indexOf(me), 1)
+      update()
+    }
+  }, [inside, band])
 }
 
 const subscribe = (l: () => void) => {

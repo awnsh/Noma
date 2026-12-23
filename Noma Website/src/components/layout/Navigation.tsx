@@ -13,7 +13,7 @@ const links = [
 
 /**
  * Plain top bar: logo, the page’s main stops, the waitlist button. Clear over
- * the top of the home page; after that it steps aside while you scroll down
+ * the first screen's top; after that it steps aside while you scroll down
  * and comes back, solid, when you scroll up.
  */
 export default function Navigation() {
@@ -24,8 +24,9 @@ export default function Navigation() {
   const { scrollY } = useScroll()
   useMotionValueEvent(scrollY, 'change', (y) => {
     const before = scrollY.getPrevious() ?? 0
-    setScrolled(y > 8)
-    if (Math.abs(y - before) > 2) setAway(home && y > 120 && y > before)
+    // on the home page it stays clear until it has stepped aside, so it never flashes solid on the way
+    setScrolled(y > (home ? 120 : 8))
+    if (Math.abs(y - before) > 2) setAway(home && y > 72 && y > before)
   })
   const clear = home && !scrolled
 

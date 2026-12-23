@@ -29,8 +29,8 @@ function Board({
       <div className="board-shadow" />
       <img
         src={`/media/noma-site-board-${finish}.webp`}
-        srcSet={`/media/noma-site-board-${finish}-sm.webp 1163w, /media/noma-site-board-${finish}.webp 2326w`}
-        sizes="(min-width: 1024px) 80vw, 170vw"
+        srcSet={`/media/noma-site-board-${finish}-sm.webp 1163w, /media/noma-site-board-${finish}-md.webp 1400w, /media/noma-site-board-${finish}.webp 2326w`}
+        sizes="(min-width: 1024px) 80vw, 118vw"
         width={W}
         height={H}
         alt=""
@@ -54,7 +54,6 @@ function Board({
                   width: `${(KW / W) * 100}%`,
                   height: `${(KH / H) * 100}%`,
                   ...(layer === 'tuned' && {
-                    backgroundImage: `url(/media/noma-site-board-${finish}-tuned.webp)`,
                     backgroundSize: `${(W / KW) * 100}% ${(H / KH) * 100}%`,
                     backgroundPosition: `${(x / (W - KW)) * 100}% ${(y / (H - KH)) * 100}%`,
                   }),

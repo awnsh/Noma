@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useLenis } from 'lenis/react'
 
@@ -16,7 +16,12 @@ import { useLenis } from 'lenis/react'
  */
 export default function ScrollToHash() {
   const { pathname, hash } = useLocation()
-  const lenis = useLenis()
+  const active = useLenis()
+  // kept in a ref: the glide starts a moment after the page, and that alone must not scroll anything
+  const latest = useRef(active)
+  useEffect(() => {
+    latest.current = active
+  }, [active])
 
   useEffect(() => {
     // A route change can swap in a page with a very different total
@@ -29,6 +34,7 @@ export default function ScrollToHash() {
     // re-measurement, and the rAF gives the new route's DOM a frame to
     // actually paint (and its pinned sections to size themselves) first.
     const raf = requestAnimationFrame(() => {
+      const lenis = latest.current
       lenis?.resize()
 
       if (hash) {
@@ -43,7 +49,7 @@ export default function ScrollToHash() {
       else window.scrollTo(0, 0)
     })
     return () => cancelAnimationFrame(raf)
-  }, [pathname, hash, lenis])
+  }, [pathname, hash])
 
   return null
 }
