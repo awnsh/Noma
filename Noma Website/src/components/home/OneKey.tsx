@@ -138,7 +138,7 @@ export default function OneKey() {
   ))
 
   return (
-    <section ref={ref} id="how" className="band-sky key-stage relative isolate overflow-hidden">
+    <section ref={ref} className="band-sky key-stage relative isolate overflow-hidden">
       <div className="key-pic">
         <img
           src="/media/noma-key-plate.webp"
