@@ -2,8 +2,8 @@ import { Link, useLocation } from 'react-router-dom'
 import type { MouseEvent, MouseEventHandler, ReactNode } from 'react'
 import { useLenis } from 'lenis/react'
 
-/** Clears the fixed top nav, same as ScrollToHash's offset. */
-const NAV_OFFSET = -80
+/** Sections start at the very top: the nav steps aside on the way down. Same as ScrollToHash's offset. */
+const NAV_OFFSET = 0
 
 interface SiteLinkProps {
   href: string

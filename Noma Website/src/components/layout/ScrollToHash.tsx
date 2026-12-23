@@ -8,7 +8,7 @@ import { useLenis } from 'lenis/react'
  * down the new page at whatever scroll position Home was left at), or
  * scrolls to the matching element for a `/#hash` link (see `SiteLink.tsx`)
  * once Home has mounted and the target section exists in the DOM. Goes
- * through the active Lenis instance when one exists, with the same -80
+ * through the active Lenis instance when one exists, with the same zero
  * offset the homepage's own `anchors` config already uses, so a cross-page
  * anchor link lands in the same spot a same-page one would — and falls
  * back to plain browser scrolling for reduced-motion visitors, who never
@@ -34,7 +34,7 @@ export default function ScrollToHash() {
       if (hash) {
         const el = document.querySelector(hash)
         if (el) {
-          if (lenis) lenis.scrollTo(el as HTMLElement, { offset: -80, immediate: true })
+          if (lenis) lenis.scrollTo(el as HTMLElement, { offset: 0, immediate: true })
           else el.scrollIntoView()
           return
         }

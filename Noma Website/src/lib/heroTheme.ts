@@ -1,19 +1,26 @@
-import { useSyncExternalStore } from 'react'
+import { useEffect, useSyncExternalStore, type RefObject } from 'react'
+import { useInView } from 'framer-motion'
 
-/**
- * Which band the fixed header is sitting on. The homepage hero turns light
- * when the Aluminum board is chosen, and the header (outside the page, in
- * App.tsx) has to follow it until the hero scrolls away. Dark everywhere else.
- */
-export type HeroTheme = 'dark' | 'light'
+/** Which band the fixed header is passing over: the home page's morning blue, or dark, as everywhere else. */
+export type HeaderTheme = 'dark' | 'sky'
 
-let theme: HeroTheme = 'dark'
+let theme: HeaderTheme = 'dark'
 const listeners = new Set<() => void>()
 
-export function setHeaderTheme(next: HeroTheme) {
+function setHeaderTheme(next: HeaderTheme) {
   if (next === theme) return
   theme = next
   listeners.forEach((l) => l())
+}
+
+/** A section calls this to colour the header while it is the one under it. */
+export function useHeaderBand(ref: RefObject<HTMLElement | null>, band: HeaderTheme) {
+  const under = useInView(ref, { margin: '0px 0px -96% 0px' })
+  useEffect(() => {
+    if (!under) return
+    setHeaderTheme(band)
+    return () => setHeaderTheme('dark')
+  }, [under, band])
 }
 
 const subscribe = (l: () => void) => {
@@ -23,7 +30,7 @@ const subscribe = (l: () => void) => {
   }
 }
 
-export function useHeaderTheme(): HeroTheme {
+export function useHeaderTheme(): HeaderTheme {
   return useSyncExternalStore(
     subscribe,
     () => theme,

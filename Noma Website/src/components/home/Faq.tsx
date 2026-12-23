@@ -1,0 +1,49 @@
+import { useRef } from 'react'
+import SiteLink from '../layout/SiteLink'
+import { BUILD_LINKS } from '../../data/config'
+import { useHeaderBand } from '../../lib/heroTheme'
+import { BODY, H2, WRAP } from './styles'
+
+const QA = [
+  { q: 'How does it know how I type?', a: 'A small magnet moves with every key and a sensor reads it all the way down. An ordinary switch only knows pressed or not pressed.' },
+  { q: 'Do I need to install anything?', a: 'No. Connect it and type the way you always have. The adjusting happens on the keyboard itself, so it comes with you to any computer.' },
+  { q: 'Will it feel strange at first?', a: 'It starts out like a normal keyboard and changes in small steps. There’s no test to take and there are no settings to pick.' },
+  { q: 'What does it connect to?', a: 'Any computer, wirelessly or with a cable at the back. Tap the navy key twice to switch between two of them.' },
+  { q: 'Can I open it?', a: 'Yes, with a screwdriver. Take it apart to clean it or swap a part.' },
+  { q: 'Where does what I type go?', a: 'Nowhere but your computer. There’s no account and no subscription.' },
+  { q: 'Is it a real product yet?', a: 'It’s a prototype in development. The pictures here are concept renders, and features may change before it’s finished.' },
+  { q: 'Does it catch every mistake?', a: 'No. It hasn’t been measured on real people yet. When it has, the result goes here.' },
+]
+
+/** Plain questions and answers, all open, plus who makes it. */
+export default function Faq() {
+  const ref = useRef<HTMLElement>(null)
+  useHeaderBand(ref, 'sky')
+  const links = BUILD_LINKS.filter((l) => l.href)
+  return (
+    <section ref={ref} className="band-sky">
+      <div className={`${WRAP} py-24 sm:py-36`}>
+      <h2 className={H2}>Questions</h2>
+      <dl className="mt-10 grid gap-x-16 gap-y-10 sm:mt-14 md:grid-cols-2 lg:gap-x-28 lg:gap-y-14">
+        {QA.map((x) => (
+          <div key={x.q}>
+            <dt className="text-[19px] font-semibold text-ink">{x.q}</dt>
+            <dd className={`${BODY} mt-2 max-w-[56ch]`}>{x.a}</dd>
+          </div>
+        ))}
+      </dl>
+      <p id="build" className={`${BODY} mt-14 max-w-[62ch] scroll-mt-24 sm:mt-20`}>
+        Noma is designed by one person, who shares the build as it goes.{' '}
+        {links.map((l) => (
+          <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="mr-4 text-ink underline decoration-edge underline-offset-4 hover:decoration-ink">
+            {l.label}
+          </a>
+        ))}
+        <SiteLink href="/contact" className="text-ink underline decoration-edge underline-offset-4 hover:decoration-ink">
+          Ask something else
+        </SiteLink>
+      </p>
+      </div>
+    </section>
+  )
+}

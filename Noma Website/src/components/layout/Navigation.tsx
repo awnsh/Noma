@@ -1,32 +1,41 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { useMotionValueEvent, useScroll } from 'framer-motion'
+import { useLocation } from 'react-router-dom'
 import SiteLink from './SiteLink'
 import Logo from './Logo'
 import { useHeaderTheme } from '../../lib/heroTheme'
 
-const links = [{ label: 'How it works', href: '#how' }]
+const links = [
+  { label: 'How it works', href: '#how', always: true },
+  { label: 'Details', href: '#features' },
+  { label: 'Finishes', href: '#finishes' },
+]
 
 /**
- * Plain top bar: logo, one link, the waitlist button. Gains a hairline once
- * scrolled. Dark, except over the hero while the Aluminum board is showing.
+ * Plain top bar: logo, the page’s main stops, the waitlist button. Clear over
+ * the top of the home page; after that it steps aside while you scroll down
+ * and comes back, solid, when you scroll up.
  */
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false)
+  const [away, setAway] = useState(false)
   const theme = useHeaderTheme()
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  const home = useLocation().pathname === '/'
+  const { scrollY } = useScroll()
+  useMotionValueEvent(scrollY, 'change', (y) => {
+    const before = scrollY.getPrevious() ?? 0
+    setScrolled(y > 8)
+    if (Math.abs(y - before) > 2) setAway(home && y > 120 && y > before)
+  })
+  const clear = home && !scrolled
 
   return (
     <header
-      className={`${theme === 'light' ? 'band-light' : 'band-dark'} fixed inset-x-0 top-0 z-50 border-b ${
+      className={`${clear ? 'band-sky !bg-transparent' : `band-${theme}`} fixed inset-x-0 top-0 z-50 border-b transition-transform duration-300 focus-within:translate-y-0 motion-reduce:transition-none ${
         scrolled ? 'border-line' : 'border-transparent'
-      }`}
+      } ${away ? '-translate-y-full' : ''}`}
     >
-      <nav className="mx-auto flex h-[72px] max-w-[76rem] items-center justify-between gap-3 px-4 sm:px-8">
+      <nav className="mx-auto flex h-[72px] items-center justify-between gap-3 px-4 sm:px-8 lg:px-12">
         <SiteLink href="#top" className="text-ink">
           <Logo mark={false} />
         </SiteLink>
@@ -34,8 +43,8 @@ export default function Navigation() {
         <div className="flex items-center gap-3 sm:gap-7">
           <ul className="hidden items-center gap-8 min-[360px]:flex">
             {links.map((link) => (
-              <li key={link.href}>
-                <SiteLink href={link.href} className="whitespace-nowrap text-[15px] text-muted transition-colors hover:text-ink">
+              <li key={link.href} className={link.always ? '' : 'hidden md:block'}>
+                <SiteLink href={link.href} className="whitespace-nowrap text-[15px] font-medium text-ink underline-offset-4 hover:underline">
                   {link.label}
                 </SiteLink>
               </li>
@@ -43,7 +52,7 @@ export default function Navigation() {
           </ul>
           <SiteLink
             href="#waitlist"
-            className="inline-flex h-11 items-center whitespace-nowrap rounded-full border border-edge px-[18px] text-[15px] font-semibold text-ink transition-colors hover:border-ink"
+            className="inline-flex h-11 items-center whitespace-nowrap rounded-[10px] bg-[var(--cta,var(--color-navy))] px-[18px] text-[15px] font-semibold text-[var(--cta-ink,#fff)] transition-opacity hover:opacity-90"
           >
             Join waitlist
           </SiteLink>

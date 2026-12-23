@@ -4,6 +4,9 @@
    (2026-11-12). Self-hosted from npm, SIL Open Font License. */
 @import "@fontsource-variable/mona-sans/wdth.css";
 
+/* A screen wide enough for a scene to fill it with words on top; upright tablets get the phone layout. */
+@custom-variant wide (@media (min-width: 768px) and (min-aspect-ratio: 6/5));
+
 /*
  * Keyboard-era palette (2026-11-12): warm paper and ink, one accent.
  * Since 2026-12-22 the accent is navy, used only for the things that mean
@@ -281,9 +284,9 @@
   --color-ink: #eeece6;
   --color-muted: #a8a59d;
   --color-faint: #85827b;
-  --color-accent: #7f9de6;
+  --color-accent: #8fa3d1;
   --color-accent-ink: #050505;
-  --color-navy: #2f4f97;
+  --color-navy: #1d3366;
   --color-edge: #5a5d66;
   color-scheme: dark;
   background: var(--band);
@@ -332,4 +335,142 @@
   mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
     linear-gradient(to bottom, transparent 4%, #000 30%);
   mask-composite: intersect;
+}
+
+/* ---- home page: one day, sunrise to sunrise ---- */
+/* The colour behind the sky pictures while they load. */
+.band-sky {
+  --color-paper: #c6d4e5;
+  --color-raised: #ffffff;
+  --color-line: #9fb0c6;
+  --color-ink: #0f1a33;
+  --color-muted: #33415c;
+  --color-faint: #5a6780;
+  --color-edge: #66758f;
+  --color-accent: #1d3366;
+  --color-navy: #1d3366;
+  --color-error: #a3260b;
+  color-scheme: light;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Upright windows: title, keyboard, form. Wide ones: words on the left, keyboard on the right. */
+.hero { min-height: max(100svh, 205vw); }
+.hero-scene { inset: 0; }
+.hero-words { position: absolute; inset: 0; padding-top: 88px; --form-note: var(--color-ink); }
+.hero-title { font-size: 10.8vw; line-height: 0.98; text-wrap: balance; }
+.hero-ask > p { margin-top: 12px; max-width: 56vw; }
+.hero-form { position: absolute; bottom: 24px; left: 16px; right: 16px; }
+@media (min-width: 600px) {
+  .hero { min-height: max(100svh, 128vw); }
+  .hero-title { font-size: 9.4vw; }
+  .hero-ask > p { font-size: 22px; }
+  .hero-form { bottom: 40px; left: 32px; right: 32px; }
+}
+@media (min-width: 600px) and (min-aspect-ratio: 6/5) {
+  .hero { min-height: max(100svh, 50vw); }
+  .hero-words { display: flex; flex-direction: column; justify-content: center; padding-top: 64px; }
+  .hero-title { font-size: clamp(2.4rem, 5.9vw, 8.5rem); max-width: 9.2em; }
+  .hero-ask { max-width: min(38vw, 460px); }
+  .hero-ask > p { margin-top: 24px; font-size: 20px; }
+  .hero-form { position: static; margin-top: 24px; }
+}
+
+/* Branch shadows on a wall, swaying as slowly as the real thing. */
+.wall { background: url(/media/noma-scene-wall.webp) center / cover; inset: -8%; animation: sway 16s ease-in-out infinite alternate; }
+@keyframes sway {
+  from { transform: translate3d(-2.5%, -1.5%, 0) rotate(-0.8deg); }
+  to { transform: translate3d(2.5%, 1.5%, 0) rotate(0.8deg); }
+}
+
+.board { width: 100%; aspect-ratio: 2326 / 776; }
+.board-shadow { position: absolute; inset: 6% 2% 0 1%; box-shadow: 0 2.4vw 3.4vw rgb(24 38 66 / 0.5); }
+.board-key { position: absolute; opacity: 0; transition: opacity 700ms ease-out 180ms; }
+.board-key.is-lit { opacity: 1; }
+.show-board { width: min(84vw, calc((100svh - 420px) * 3)); margin-inline: auto; }
+/* A held key: it catches the light and drops a little. */
+.board-press { position: absolute; border-radius: 6%/6%; opacity: 0; background: rgb(255 255 255 / 0.2); box-shadow: inset 0 0.35vw 0.3vw rgb(0 0 0 / 0.55); transition: opacity 240ms ease-out; }
+.board-press.is-lit { opacity: 1; transition-duration: 40ms; }
+.finish-board { width: min(84vw, 1500px); aspect-ratio: 2326 / 776; margin-inline: auto; }
+@media (max-width: 767px) {
+  .show-board { width: 172vw; margin-left: 4vw; }
+  .finish-board { width: 172vw; margin-left: -76vw; }
+}
+
+.show-line { font-size: clamp(1.7rem, 3.3vw, 3.4rem); line-height: 1.15; letter-spacing: -0.03em; min-height: 2.3em; text-wrap: balance; overflow-wrap: anywhere; }
+@media (min-width: 1024px) { .show-line { min-height: 1.15em; } }
+.show-bar { position: absolute; inset: -1px 0 auto; height: 2px; background: var(--color-ink); transform-origin: left; transition: transform 160ms linear; }
+.show-tab { transition: background-color 200ms ease-out; }
+.show-tab:hover { background: rgb(255 255 255 / 0.16); }
+.show-tab:focus-visible { outline-offset: -4px; }
+.caret { display: inline-block; width: 0.055em; height: 0.92em; margin-right: -0.055em; translate: 0.06em 0; vertical-align: -0.1em; background: currentColor; animation: caret 1.1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+
+/* One key from the side. The key's middle sits at 65% of the picture. */
+.key-stage { min-height: max(100svh, 660px); background: #c3d8e8; }
+.key-pic {
+  --w: 212vw;
+  --l: calc(50vw - var(--w) * 0.654);
+  width: var(--w); left: var(--l); bottom: 0; aspect-ratio: 16 / 9; container-type: size;
+}
+.key-plate { -webkit-mask-image: linear-gradient(transparent, #000 34%); mask-image: linear-gradient(transparent, #000 34%); }
+.key-words { padding: 88px 16px 0; }
+.key-cap { cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; }
+.key-cap:focus-visible { outline-offset: -6px; }
+.key-missed { opacity: 0.22; }
+.key-typed { display: flex; gap: 0.1em; height: 1em; font-stretch: 112%; font-weight: 600; font-size: 2.6rem; line-height: 1; color: var(--color-navy); }
+.key-hint { text-wrap: balance; font-size: 17px; font-weight: 600; color: var(--color-ink); }
+.on-line { display: none; position: absolute; left: calc(var(--w) * 0.4 - var(--l) + 48px); white-space: nowrap; }
+@media (min-width: 768px) and (min-aspect-ratio: 6/5) {
+  .key-pic { --w: max(100vw, 178svh, min(120vw, 195svh), 1175px); --l: min(0px, calc(69vw - var(--w) * 0.654)); }
+  .key-plate { -webkit-mask-image: none; mask-image: none; }
+  .key-pic { bottom: clamp(-90px, calc(100svh - 780px), 0px); }
+  .key-words { padding: 10svh 0 0 48px; width: 41vw; }
+  .in-words { display: none; }
+  .key-typed.on-line { display: flex; bottom: 2px; height: 0.79em; line-height: 0.79em; font-size: clamp(2.8rem, 3.8vw, 4.4rem); }
+  .key-hint.on-line { display: block; top: 16px; }
+}
+
+/* Ten keys from the side, at dusk. */
+.row-stage { min-height: max(92svh, 640px); background: #2a4663; }
+.row-pic { width: 236vw; left: -60vw; bottom: 0; aspect-ratio: 2600 / 1114; container-type: size; }
+.row-plate { -webkit-mask-image: linear-gradient(transparent, #000 40%); mask-image: linear-gradient(transparent, #000 40%); }
+.row-cap { top: 62.195%; height: 11.585%; background-image: url(/media/noma-row-caps.webp); background-repeat: no-repeat; will-change: transform; }
+@media (min-width: 768px) and (min-aspect-ratio: 6/5) {
+  .row-pic { --w: max(104vw, 220svh, 1400px); width: var(--w); left: calc((100vw - var(--w)) / 2); bottom: calc(var(--w) * -0.045); }
+  .row-plate { -webkit-mask-image: linear-gradient(transparent, #000 30%); mask-image: linear-gradient(transparent, #000 30%); }
+}
+
+/* The corner on the desk. */
+.corner-stage { background: #2a1c14; padding: 72px 0 80px; }
+.corner-desk { transform: scaleX(-1); filter: brightness(0.62); }
+.corner-board { width: 150vw; margin-left: calc(100vw - 150vw - 20px); filter: drop-shadow(-1.2vw 2vw 1.6vw rgb(0 0 0 / 0.6)); }
+.corner-words { padding: 52px 16px 0; }
+.corner-title { font-size: clamp(1.9rem, 2.7vw, 3rem); }
+.corner-key { position: absolute; left: 85.08%; top: 21.78%; width: 12.5%; height: 18.56%; background: url(/media/noma-corner-key.webp) center / 100% 100%; transition: transform 160ms ease-out, filter 160ms ease-out; }
+.corner-key > span { position: absolute; width: 3.7%; border-radius: 99px; background: #eef1fb; }
+.corner-light { position: absolute; left: 88.04%; top: 0.7%; width: 15.1%; height: 0.36%; border-radius: 99px; background: #f4f6ff; transform: rotate(45.1deg) scaleX(0.72); transform-origin: 0 50%; }
+.corner-board[data-at='0'] .corner-key { transform: scale(0.955); filter: brightness(0.86); }
+.corner-board[data-at='0'] .corner-key > span { animation: talk 0.62s ease-in-out infinite alternate; }
+.corner-board[data-at='1'] .corner-light { animation: slide 4.8s cubic-bezier(0.5, 0, 0.3, 1) infinite; }
+@keyframes talk { from { transform: scaleY(0.55); } to { transform: scaleY(1.5); } }
+@keyframes slide {
+  0%, 100% { transform: rotate(45.1deg) scaleX(0.72); }
+  22%, 34% { transform: rotate(45.1deg) scaleX(0.16); }
+  66%, 80% { transform: rotate(45.1deg) scaleX(1); }
+}
+@media (min-width: 768px) and (min-aspect-ratio: 6/5) {
+  .corner-stage { display: grid; min-height: max(100svh, 600px); grid-template-columns: 64vw 1fr; align-items: center; column-gap: 4vw; padding: 0; }
+  .corner-board { width: 72vw; margin-left: -8vw; }
+  .corner-words { padding: 0 48px 0 0; }
+}
+
+.join { min-height: 175vw; }
+@media (min-width: 600px) { .join { min-height: max(56vw, 560px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .wall { animation: none; }
+  .board-key, .board-press, .show-bar { transition: none; }
+  .caret { animation: none; }
 }
