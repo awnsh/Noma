@@ -3,10 +3,11 @@ import { useMotionValueEvent, useScroll } from 'framer-motion'
 import { useLocation } from 'react-router-dom'
 import SiteLink from './SiteLink'
 import Logo from './Logo'
+import TruePress from '../ui/TruePress'
 import { useHeaderTheme } from '../../lib/heroTheme'
 
 const links = [
-  { label: 'How it works', href: '#how', always: true },
+  { label: 'True Press', href: '#how', always: true },
   { label: 'Details', href: '#features' },
   { label: 'Finishes', href: '#finishes' },
 ]
@@ -46,7 +47,7 @@ export default function Navigation() {
             {links.map((link) => (
               <li key={link.href} className={link.always ? '' : 'hidden md:block'}>
                 <SiteLink href={link.href} className="whitespace-nowrap text-[15px] font-medium text-ink underline-offset-4 hover:underline">
-                  {link.label}
+                  <TruePress text={link.label} />
                 </SiteLink>
               </li>
             ))}

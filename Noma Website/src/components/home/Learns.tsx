@@ -4,34 +4,35 @@ import { useHeaderBand } from '../../lib/heroTheme'
 import Board from './Board'
 import { FixedLine, Line } from './Typed'
 import { useTyped } from './useTyped'
-import { WRAP } from './styles'
+import TruePress from '../ui/TruePress'
+import { BODY, H2, WRAP } from './styles'
 
 const SHOWS: readonly { keys: string; line: string; meant?: string; title: string; body: string }[] = [
   {
-    keys: 'qazpws',
-    line: 'Quick pizza, then we sign the papers.',
-    title: 'Light presses count',
-    body: 'Keys you barely touch answer sooner.',
-  },
-  {
     keys: 'rghbn',
     line: 'Nobody thought it would hang here.',
-    title: 'Accidental brushes don’t',
-    body: 'Keys you clip by mistake wait for a firmer press.',
+    title: 'Brushes don’t count',
+    body: 'Clip a key by mistake and nothing happens.',
+  },
+  {
+    keys: 'qazpws',
+    line: 'Quick pizza, then we sign the papers.',
+    title: 'Light presses do',
+    body: 'Keys you barely touch still get typed.',
   },
   {
     keys: '',
     // the fingers hit the key next door; `meant` is what is there after the space
     line: 'Runnimg late, savr me a seat.',
     meant: 'Running late, save me a seat.',
-    title: 'Clear slips get fixed',
-    body: 'Autocorrect is built in. It tidies the word when you press space.',
+    title: 'Two at once gets sorted',
+    body: 'Land on two keys and it types the one that fits.',
   },
   {
     keys: 'qwertyuiopasdfghjklzxcvbnm',
     line: 'Sent the last chapter. Taking a few quiet weeks.',
     title: 'It gets better with use',
-    body: 'The keys keep learning in small steps, so the fit gets closer.',
+    body: 'True Press keeps learning your hands in small steps.',
   },
 ]
 
@@ -99,9 +100,12 @@ export default function Learns() {
   return (
     <section ref={ref} id="how" className="band-sky relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-20 sm:pt-24">
       <div aria-hidden className="wall absolute inset-0 -z-10" />
-      <h2 className="sr-only">How it works</h2>
       <div className={WRAP}>
-        <p className="show-line font-wide font-medium text-ink">
+        <h2 className={H2}>True Press</h2>
+        <p className={`${BODY} mt-3 !text-ink sm:text-[18px]`}>
+          <TruePress text="True Press feels how far every key goes down, so only the keys you meant get typed." />
+        </p>
+        <p className="show-line mt-6 sm:mt-8 font-wide font-medium text-ink">
           {own.text ? (
             <span aria-hidden>
               {own.text}
@@ -143,7 +147,7 @@ export default function Learns() {
             />
             <span className="block text-[18px] font-semibold text-ink lg:text-[19px]">{s.title}</span>
             <span className={`mt-1 text-pretty text-[16px] leading-relaxed text-muted lg:block ${i === at ? 'block' : 'hidden'}`}>
-              {s.body}
+              <TruePress text={s.body} />
             </span>
           </button>
         ))}

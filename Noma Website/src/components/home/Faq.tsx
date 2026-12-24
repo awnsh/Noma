@@ -1,20 +1,23 @@
 import { useRef } from 'react'
 import SiteLink from '../layout/SiteLink'
+import TruePress from '../ui/TruePress'
 import { BUILD_LINKS } from '../../data/config'
 import { useHeaderBand } from '../../lib/heroTheme'
 import { BODY, H2, WRAP } from './styles'
 
 const QA = [
   { q: 'Who is it for?', a: 'Anyone who types at a desk for a good part of the day: work, school, emails, messages. You don’t need to know anything about keyboards.' },
-  { q: 'Can’t an app do this?', a: 'An app can fix a word after you type it. It can’t make a key lighter for your little finger, because an ordinary keyboard only says that a key went down.' },
+  { q: 'What is True Press?', a: 'It’s how Noma works out which key you meant. A sensor under each key feels how far it goes down, so a brush and a real press don’t look the same.' },
+  { q: 'Can’t an app do this?', a: 'Not this part. An app only sees the letter that came out. True Press feels every key that moved, so it can tell a brush from a press before anything is typed.' },
   { q: 'How does it know how I type?', a: 'A small magnet moves with every key and a sensor reads it all the way down. An ordinary switch only knows pressed or not pressed.' },
   { q: 'Do I need to install anything?', a: 'No. Connect it and type the way you always have. The adjusting happens on the keyboard itself, so it comes with you to any computer.' },
   { q: 'Will it feel strange at first?', a: 'It starts out like a normal keyboard and changes in small steps. There’s no test to take and there are no settings to pick.' },
+  { q: 'Can I turn True Press off?', a: 'Yes. Noma then types like a normal keyboard.' },
   { q: 'What does it connect to?', a: 'Any computer, wirelessly or with a cable at the back. Tap the navy key twice to switch between two of them.' },
   { q: 'Why not buy a cheaper one?', a: 'If you only type now and then, a cheaper one is fine. If you type all day, it’s the part of your desk you touch the most. Noma is designed to fit you better over time and to be repaired, not thrown away.' },
   { q: 'What if a part wears out?', a: 'Undo the screws and swap it. The switches, keycaps and battery all come out, with nothing to solder.' },
   { q: 'Where does what I type go?', a: 'Nowhere but your computer. There’s no account and no subscription.' },
-  { q: 'Is it a real product yet?', a: 'It’s a prototype in development. The pictures here are concept renders, and features may change before it’s finished.' },
+  { q: 'Is it a real product yet?', a: 'It’s a prototype in development. The pictures here are concept renders, and features may change before it’s finished. True Press is still being built and tested.' },
   { q: 'Does autocorrect catch every mistake?', a: 'No. It’s there for clear slips. Press backspace to undo a change, or turn it off. It hasn’t been measured on real people yet.' },
 ]
 
@@ -30,8 +33,8 @@ export default function Faq() {
       <dl className="mt-10 grid gap-x-16 gap-y-10 sm:mt-14 md:grid-cols-2 lg:gap-x-28 lg:gap-y-14">
         {QA.map((x) => (
           <div key={x.q}>
-            <dt className="text-[19px] font-semibold text-ink">{x.q}</dt>
-            <dd className={`${BODY} mt-2 max-w-[56ch]`}>{x.a}</dd>
+            <dt className="text-[19px] font-semibold text-ink"><TruePress text={x.q} /></dt>
+            <dd className={`${BODY} mt-2 max-w-[56ch]`}><TruePress text={x.a} /></dd>
           </div>
         ))}
       </dl>

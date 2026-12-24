@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { animate, motion, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform } from 'framer-motion'
 import { useHeaderBand } from '../../lib/heroTheme'
+import TruePress from '../ui/TruePress'
 import { BODY, H2 } from './styles'
 
 /**
@@ -191,7 +192,7 @@ export default function OneKey() {
       <div className="key-words pointer-events-none relative">
         <h2 className={H2}>It meets your finger halfway.</h2>
         <p className={`${BODY} mt-5 max-w-[38ch] sm:text-[18px]`}>
-          A key types when it crosses its line. On most keyboards that line never moves. On Noma, it shifts to suit the way you press.
+          <TruePress text="A key types when it crosses its line. On most keyboards that line never moves. With True Press, it shifts to suit the way you press." />
         </p>
       </div>
       {/* phones: heading, text, letters, note and key follow each other down the page, so none can land on another */}

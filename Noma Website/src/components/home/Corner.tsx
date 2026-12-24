@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useInView, useReducedMotion } from 'framer-motion'
+import TruePress from '../ui/TruePress'
 import { BODY, H2 } from './styles'
 
 const PARTS = [
@@ -8,8 +9,8 @@ const PARTS = [
     body: 'Say it instead of typing it. It works with the dictation app you already use, through your computer’s own mic. There’s no microphone in Noma.',
   },
   {
-    title: 'See it working.',
-    body: 'The light in the corner fills as Noma gets used to your hands. It pulses once when a key you clipped is ignored.',
+    title: 'See True Press working.',
+    body: 'The light in the corner fills as it gets used to your hands. It pulses once when a key you clipped is ignored.',
   },
 ] as const
 
@@ -81,7 +82,7 @@ export default function Corner() {
             }}
             className={`block w-full rounded-[10px] text-left transition-opacity duration-500 ${i ? 'mt-10' : ''} ${i === at || !on ? '' : 'opacity-60 hover:opacity-100'}`}
           >
-            <span className={`${H2} corner-title block`}>{s.title}</span>
+            <span className={`${H2} corner-title block`}><TruePress text={s.title} /></span>
             <span className={`${BODY} mt-3 block !text-ink`}>{s.body}</span>
           </button>
         ))}

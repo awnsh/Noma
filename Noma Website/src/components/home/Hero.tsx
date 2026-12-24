@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import TruePress from '../ui/TruePress'
 import WaitlistForm from '../ui/WaitlistForm'
 import { useHeaderBand } from '../../lib/heroTheme'
 import Scene from './Scene'
@@ -27,7 +28,7 @@ export default function Hero() {
         </h1>
         <div className="hero-ask">
           <p className="text-balance text-[18px] font-medium leading-snug text-ink lg:text-[20px]">
-            <span className="inline-block">Brush a key by accident and nothing happens.</span> <span className="inline-block">Made for people who type all day.</span>
+            <span className="inline-block"><TruePress text="True Press ignores the keys you brush by accident." /></span> <span className="inline-block">Made for people who type all day.</span>
           </p>
           <div className="hero-form">
             <WaitlistForm />

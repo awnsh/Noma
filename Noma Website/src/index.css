@@ -365,14 +365,14 @@
 .hero-scene { inset: 0; }
 .hero-words { position: absolute; inset: 0; padding-top: 88px; --form-note: var(--color-ink); }
 .hero-title { font-size: 10.8vw; line-height: 0.98; text-wrap: balance; }
-.hero-ask > p { margin-top: 12px; max-width: 56vw; }
+.hero-ask > p { margin-top: 12px; max-width: 50vw; }
 @media (max-width: 379px) { .hero-ask > p { font-size: 16px; } }
 @media (max-width: 345px) { .hero-ask > p { font-size: 14px; } }
 .hero-form { position: absolute; bottom: 24px; left: 16px; right: 16px; }
 @media (min-width: 600px) {
   .hero { min-height: max(100svh, 128vw); }
-  .hero-title { font-size: 9.4vw; }
-  .hero-ask > p { font-size: 22px; }
+  .hero-title { font-size: 8.8vw; }
+  .hero-ask > p { font-size: 22px; max-width: 42vw; }
   .hero-form { bottom: 40px; left: 32px; right: 32px; }
 }
 @media (min-width: 600px) and (min-aspect-ratio: 6/5) {
@@ -397,7 +397,7 @@
 .board-key { position: absolute; background-image: url(/media/noma-site-board-dark-tuned.webp); visibility: hidden; opacity: 0; transition: opacity 700ms ease-out 180ms, visibility 0s 880ms; }
 @media (max-width: 767px) { .board-key { background-image: url(/media/noma-site-board-dark-tuned-md.webp); } }
 .board-key.is-lit { visibility: visible; opacity: 1; transition-delay: 180ms, 0s; }
-.show-board { width: max(48vw, min(84vw, calc((100svh - 420px) * 3))); margin-inline: auto; }
+.show-board { width: max(48vw, min(84vw, calc((100svh - 540px) * 3))); margin-inline: auto; }
 /* A held key catches the light. A flat tint: shadows and gradients here stall the first scroll past. */
 .board-press { position: absolute; border-radius: 6%/6%; visibility: hidden; opacity: 0; background: rgb(255 255 255 / 0.2); transition: opacity 240ms ease-out, visibility 0s 240ms; }
 .board-press.is-lit { visibility: visible; opacity: 1; transition: opacity 40ms ease-out; }
