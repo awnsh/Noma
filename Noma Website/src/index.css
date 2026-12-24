@@ -516,25 +516,25 @@
   .caret { animation: none; }
 }
 
-/* The dare that leads to the typing test, on the home page: one short scroll that brings the words out of the dark. */
-.dare { --band: #050914; --slip: #ff9d85; --moon: clamp(48px, 4.8vw, 84px); }
-.dare-long { height: 175svh; }
-.dare-stage { height: 100svh; min-height: 340px; background: linear-gradient(#040711, #070d1e 45%, #0d1731 72%); }
+/* The dare that leads to the typing test, on the home page: a band of night whose words come out of the dark as it scrolls into view. */
+.dare { --band: #050914; --slip: #ff9d85; --moon: clamp(40px, 4vw, 64px); }
+.dare-stage { height: clamp(440px, 62svh, 620px); background: linear-gradient(#040711, #070d1e 45%, #0d1731 72%); }
 .dare-sky { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .dare-sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.dare-moon { position: absolute; left: 86%; top: 17%; width: var(--moon); height: var(--moon); translate: -50% -50%; rotate: -8deg; }
+.dare-moon { position: absolute; left: 86%; top: 22%; width: var(--moon); height: var(--moon); translate: -50% -50%; rotate: -8deg; }
 .dare-moon img { width: 100%; height: 100%; }
 /* a little haze around it, no more */
 .dare-moon::before { content: ''; position: absolute; inset: -220%; background: radial-gradient(closest-side, rgb(170 192 235 / 0.16), rgb(130 156 210 / 0.06) 40%, transparent); }
-.dare-clouds { position: absolute; inset: auto 0 0; width: 100%; height: 60%; object-fit: cover; object-position: 50% 0; }
-.dare-body { display: flex; height: 100%; flex-direction: column; justify-content: space-between; gap: 24px; padding-top: clamp(72px, 13svh, 128px); padding-bottom: clamp(24px, 8svh, 76px); }
-.dare-line { font-size: clamp(2.7rem, min(6.6vw, 13.5svh), 7.6rem); line-height: 1.03; letter-spacing: -0.045em; max-width: 8.4em; }
+.dare-clouds { position: absolute; inset: auto 0 0; width: 100%; height: 62%; object-fit: cover; object-position: 50% 34%; }
+.dare-body { display: flex; height: 100%; flex-direction: column; justify-content: space-between; gap: 24px; padding-block: clamp(44px, 7svh, 72px) clamp(32px, 5.5svh, 52px); }
+.dare-line { font-size: clamp(2.35rem, 5vw, 5.4rem); line-height: 1.03; letter-spacing: -0.045em; max-width: 8.4em; }
 .dare-slip { color: var(--slip); }
 .dare-end p { text-shadow: 0 0 20px #0b1533; }
 .dare-end { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
 @media (max-width: 639px) {
-  .dare-moon { left: 82%; top: 14%; }
-  .dare-body { padding-top: 22svh; }
+  .dare-stage { height: 520px; }
+  .dare-moon { left: 84%; top: 11%; }
+  .dare-body { padding-top: 104px; }
 }
 @media (min-width: 640px) { .dare-end { flex-direction: row; align-items: center; gap: 36px; } }
 

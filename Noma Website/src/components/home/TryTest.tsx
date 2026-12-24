@@ -20,9 +20,9 @@ function Word({ p, i, children }: { p: MotionValue<number>; i: number; children:
 }
 
 /**
- * The way to the typing test: a night over the site's clouds, and one short
- * scroll that brings the dare out of the dark word by word, down to a last
- * word with a slip in it.
+ * The way to the typing test: a band of night over the site's clouds. The
+ * dare comes out of the dark word by word as it scrolls into view, down to a
+ * last word with a slip in it.
  */
 export default function TryTest() {
   const reduce = useReducedMotion()
@@ -30,7 +30,7 @@ export default function TryTest() {
   const stage = useRef<HTMLDivElement>(null)
   const stars = useRef<HTMLCanvasElement>(null)
   const moon = useRef<HTMLDivElement>(null)
-  const { scrollYProgress: p } = useScroll({ target: section, offset: ['start 0.6', 'end end'] })
+  const { scrollYProgress: p } = useScroll({ target: section, offset: ['start 0.9', 'end 0.92'] })
   const [slip, setSlip] = useState(true)
   useMotionValueEvent(p, 'change', (v) => setSlip(v < FIXED))
 
@@ -51,8 +51,8 @@ export default function TryTest() {
 
   const wrong = slip && !reduce
   return (
-    <section ref={section} className={`band-dark dare relative ${reduce ? '' : 'dare-long'}`}>
-      <div ref={stage} className="dare-stage sticky top-0 isolate overflow-hidden">
+    <section ref={section} className="band-dark dare">
+      <div ref={stage} className="dare-stage relative isolate overflow-hidden">
         <div aria-hidden className="dare-sky">
           <canvas ref={stars} />
           <div ref={moon} className="dare-moon">
@@ -94,7 +94,7 @@ export default function TryTest() {
           <motion.div className="dare-end" style={reduce ? undefined : { opacity: end, y: endY }}>
             <SiteLink
               href="/typing-test"
-              className="inline-flex h-[64px] shrink-0 items-center whitespace-nowrap rounded-[10px] bg-white px-10 text-[18px] font-semibold text-[#0b1533] transition-opacity hover:opacity-90"
+              className="inline-flex h-[60px] shrink-0 items-center whitespace-nowrap rounded-[10px] bg-white px-9 text-[17px] font-semibold text-[#0b1533] transition-opacity hover:opacity-90"
             >
               Prove me wrong
             </SiteLink>
