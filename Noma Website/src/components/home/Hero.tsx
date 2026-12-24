@@ -23,11 +23,11 @@ export default function Hero() {
       </div>
       <div className="hero-words px-4 sm:px-8 lg:px-12">
         <h1 className="hero-title font-wide font-semibold tracking-[-0.045em] text-ink">
-          The keyboard that learns your hands.
+          The keyboard that types what you meant.
         </h1>
         <div className="hero-ask">
           <p className="text-balance text-[18px] font-medium leading-snug text-ink lg:text-[20px]">
-            <span className="inline-block">Made for typing all day.</span> <span className="inline-block">Every key fits you.</span>
+            <span className="inline-block">Brush a key by accident and nothing happens.</span> <span className="inline-block">Made for people who type all day.</span>
           </p>
           <div className="hero-form">
             <WaitlistForm />

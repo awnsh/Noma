@@ -490,15 +490,19 @@
 .corner-title { font-size: clamp(1.9rem, 2.7vw, 3rem); }
 .corner-key { position: absolute; left: 85.08%; top: 21.78%; width: 12.5%; height: 18.56%; background: url(/media/noma-corner-key.webp) center / 100% 100%; transition: transform 160ms ease-out, filter 160ms ease-out; }
 .corner-key > span { position: absolute; width: 3.7%; border-radius: 99px; background: #eef1fb; }
-.corner-light { position: absolute; left: 88.04%; top: 0.7%; width: 15.1%; height: 0.36%; border-radius: 99px; background: #f4f6ff; transform: rotate(45.1deg) scaleX(0.72); transform-origin: 0 50%; }
+/* Lies in the groove painted along the middle of the bevel. Off unless it has something to say. */
+.corner-light { position: absolute; left: 88.93%; top: 2.06%; width: 13.46%; height: 0.39%; border-radius: 99px; background: #f4f6ff; box-shadow: 0 0 5px rgb(244 246 255 / 0.45); opacity: 0; transform: rotate(44.9deg); transform-origin: 0 50%; }
 .corner-board[data-at='0'] .corner-key { transform: scale(0.955); filter: brightness(0.86); }
 .corner-board[data-at='0'] .corner-key > span { animation: talk 0.62s ease-in-out infinite alternate; }
-.corner-board[data-at='1'] .corner-light { animation: slide 4.8s cubic-bezier(0.5, 0, 0.3, 1) infinite; }
+.corner-board[data-at='1'] .corner-light { animation: settle 4.8s linear infinite; }
 @keyframes talk { from { transform: scaleY(0.55); } to { transform: scaleY(1.5); } }
-@keyframes slide {
-  0%, 100% { transform: rotate(45.1deg) scaleX(0.72); }
-  22%, 34% { transform: rotate(45.1deg) scaleX(0.16); }
-  66%, 80% { transform: rotate(45.1deg) scaleX(1); }
+/* Fills once, holds, fades: getting used to your hands. Then one half-second pulse: a clipped key ignored. */
+@keyframes settle {
+  0% { opacity: 1; transform: rotate(44.9deg) scaleX(0); animation-timing-function: cubic-bezier(0.4, 0, 0.4, 1); }
+  40%, 54% { opacity: 1; transform: rotate(44.9deg) scaleX(1); animation-timing-function: ease-in-out; }
+  67%, 81% { opacity: 0; transform: rotate(44.9deg) scaleX(1); animation-timing-function: ease-in-out; }
+  86% { opacity: 0.85; transform: rotate(44.9deg) scaleX(1); animation-timing-function: ease-in-out; }
+  92%, 100% { opacity: 0; transform: rotate(44.9deg) scaleX(1); }
 }
 @media (min-width: 768px) and (min-aspect-ratio: 6/5) {
   .corner-stage { display: grid; min-height: max(100svh, 600px); grid-template-columns: 64vw 1fr; align-items: center; column-gap: 4vw; padding: 0; }
@@ -514,4 +518,5 @@
   .board-key, .board-press, .show-bar { transition: none; }
   .fix-right, .fix-slip { animation: none; }
   .caret { animation: none; }
+  .corner-light { opacity: 1; }
 }
