@@ -516,8 +516,17 @@
   .caret { animation: none; }
 }
 
-/* The invitation to the typing test, on the home page. */
-.try-test { background: var(--color-navy); }
+/* The dare that leads to the typing test, on the home page: the same clouds after dark. */
+.dare { --band: #14244d; --slip: #ff9d85; min-height: min(100svh, 980px); }
+.dare-clouds { position: absolute; inset: auto 0 0; z-index: -1; height: 62%; }
+.dare-clouds img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.dare-line { font-size: clamp(2.9rem, 7.5vw, 8.4rem); line-height: 1.02; letter-spacing: -0.045em; max-width: 11.2em; }
+.dare-slip { color: var(--slip); }
+/* once it is all typed, a line is drawn under each place it went wrong */
+.dare-mark { background: linear-gradient(var(--slip), var(--slip)) 0 87% / 0 0.05em no-repeat; transition: background-size 420ms var(--ease-out-quart); }
+.dare-done .dare-mark { background-size: 100% 0.05em; }
+.dare-after { opacity: 0; transition: opacity 500ms ease-out 500ms; }
+.dare-done .dare-after { opacity: 1; }
 
 /* ---- /typing-test: the same sky, no keyboard in it. Words stay above the clouds. ---- */
 .tt { min-height: 100svh; padding: 128px 0 min(56vw, 440px); --form-note: var(--color-muted); }
