@@ -7,7 +7,10 @@ const PARTS = [
     title: 'Hold the navy key and talk.',
     body: 'Say it instead of typing it. It works with the dictation app you already use, through your computer’s own mic. There’s no microphone in Noma.',
   },
-  { title: 'Slide the glass for volume.', body: 'Run a finger along the cut corner and the light follows it.' },
+  {
+    title: 'See it working.',
+    body: 'The light in the corner fills as Noma gets used to your hands. It pulses once when a key you clipped is ignored.',
+  },
 ] as const
 
 /** The voice wave printed on the key: each bar's place and height, as shares of the key. */
@@ -53,7 +56,7 @@ export default function Corner() {
           src="/media/noma-corner-board.webp"
           width={1200}
           height={776}
-          alt="Concept render of the right side of the graphite keyboard from above: a navy key with a voice wave under a cut corner of black glass with a line of light."
+          alt="Concept render of the right side of the graphite keyboard from above: a navy key with a voice wave under a cut aluminum corner with a thin line of light."
           loading="lazy"
           decoding="async"
           draggable={false}
