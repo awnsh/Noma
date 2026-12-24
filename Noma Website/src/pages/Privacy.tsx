@@ -4,11 +4,12 @@ import LegalSection from '../components/ui/LegalSection'
 // Rewritten 2026-10-06 for the downloadable beta. Every claim about the app
 // is checked against its code and `Noma App/docs/privacy-and-legal.md`
 // (capture filter, click-target rules, Glide, updater, diagnostics), and
-// every claim about the site against this repo (no cookies, storage or
-// analytics; GitHub for downloads and the version label; Formspree for the
+// every claim about the site against this repo (no cookies; the visit's link
+// tags in sessionStorage; the typing test's totals to worker/index.ts and its
+// past results in localStorage; GitHub for downloads and the version label; Formspree for the
 // email form and the /feedback issue form; Cloudflare hosting). Not legal advice: worth a lawyer's
 // review before Noma leaves beta.
-const LAST_UPDATED = 'October 15, 2026'
+const LAST_UPDATED = 'December 24, 2026'
 
 const EMAIL = 'hello@nomashift.com'
 const LINK = 'text-accent-bright transition-colors hover:text-accent'
@@ -135,10 +136,42 @@ export default function Privacy() {
 
           <LegalSection title="This website">
             <p>
-              The site uses no cookies, no analytics, and no advertising trackers. It&rsquo;s hosted by
+              The site uses no cookies and no advertising trackers. The only thing we count is the typing test,
+              described below. It&rsquo;s hosted by
               Cloudflare, which handles basic request information (such as your IP address and browser) to
               deliver pages and protect against abuse. The download buttons and the version number come from
               GitHub, which sees those requests.
+            </p>
+            <p>
+              While your tab is open, your browser remembers the first page you landed on and any campaign tags in
+              the link that brought you here (the parts that start with &ldquo;utm&rdquo;). They leave your browser
+              only if you join the email list, as described further down.
+            </p>
+          </LegalSection>
+
+          <LegalSection title="The typing test">
+            <p>
+              What you type in the typing test stays in your browser. We never receive the text, the keys you
+              pressed, or their timing. We do count three things: that a test was started, that one was finished,
+              and that a result was shared. For a finished test we also get:
+            </p>
+            <ul className="list-disc space-y-2 pl-5">
+              <li>The typist type and the kind of keyboard you picked.</li>
+              <li>How many mistakes of each kind: extra, wrong, missed and swapped.</li>
+              <li>How many letters you typed, and your speed.</li>
+            </ul>
+            <p>
+              We store those with the date, and nothing that says who you are: no name, no IP address, no
+              identifier. They&rsquo;re kept in a Cloudflare database.
+            </p>
+            <p>
+              Your past results are saved on your own device so you can compare keyboards.{' '}
+              <span className="text-base-200">Clear my results</span> on the result page removes them. The picture
+              you can share is made in your browser, and goes only where you send it.
+            </p>
+            <p>
+              The test also has a lab mode for testing keyboards in person. It can save every key press and its
+              timing to a file on the computer being used. It says so first, and nothing from it is sent to us.
             </p>
           </LegalSection>
 
@@ -150,6 +183,12 @@ export default function Privacy() {
                 Formspree
               </a>
               . We never sell or share your address. We keep it until you ask us to remove it.
+            </p>
+            <p>
+              Along with your email we get the page you signed up on, the first page of your visit, and any campaign
+              tags from the link that brought you. If you sign up from a typing test result, we also get your
+              typist type and the kind of keyboard you picked. The page also tells our own server that a signup
+              happened, with the same page and tags but not your email. It doesn&rsquo;t store them.
             </p>
             <p>
               If you report an issue on our feedback page, we get only what you write and pick there: what happened,

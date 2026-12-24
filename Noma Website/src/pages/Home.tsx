@@ -1,5 +1,6 @@
 import Hero from '../components/home/Hero'
 import Learns from '../components/home/Learns'
+import TryTest from '../components/home/TryTest'
 import OneKey from '../components/home/OneKey'
 import TenKeys from '../components/home/TenKeys'
 import Corner from '../components/home/Corner'
@@ -28,6 +29,7 @@ export default function Home() {
     <div className="band-dark overflow-x-clip">
       <Hero />
       <Learns />
+      <TryTest />
       <OneKey />
       <TenKeys />
       <Corner />

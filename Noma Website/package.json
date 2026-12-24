@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build && vite build --config vite.ssr.config.ts && node scripts/prerender.mjs",
     "lint": "oxlint",
+    "test": "node --test src/lib/typingMistakes.test.ts",
+    "stats": "wrangler d1 execute noma-events --remote --command \"SELECT * FROM typing_stats\"",
     "preview": "npm run build && wrangler dev",
     "deploy": "npm run build && wrangler deploy"
   },

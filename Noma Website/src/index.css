@@ -515,3 +515,26 @@
   .fix-right, .fix-slip { animation: none; }
   .caret { animation: none; }
 }
+
+/* The invitation to the typing test, on the home page. */
+.try-test { background: var(--color-navy); }
+
+/* ---- /typing-test: the same sky, no keyboard in it. Words stay above the clouds. ---- */
+.tt { min-height: 100svh; padding: 128px 0 min(56vw, 440px); --form-note: var(--color-muted); }
+.tt-clouds { position: absolute; inset: auto 0 0; z-index: -1; height: min(68vw, 560px); overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 60%); mask-image: linear-gradient(transparent, #000 60%); }
+.tt-clouds img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.tt-title { font-size: clamp(2.7rem, 6.4vw, 6.4rem); line-height: 0.98; text-wrap: balance; }
+.tt-type { font-size: clamp(3.1rem, 9.6vw, 9.5rem); line-height: 0.95; }
+/* A window five lines tall; it moves on a line at a time. */
+.tt-passage { position: relative; height: 5lh; overflow: hidden; font-size: clamp(1.35rem, 2.2vw, 2.1rem); line-height: 1.6; }
+.tt-idle .tt-passage { opacity: 0.45; }
+.tt-wrong { color: var(--color-error); background: rgb(163 38 11 / 0.12); box-shadow: 0 2px 0 var(--color-error); }
+.tt-ahead { color: #4a5977; }
+.tt-caret { width: 3px; margin-right: -3px; translate: -1px 0; color: var(--color-navy); animation: none; }
+.tt-window:focus-within { outline: none; }
+/* Touch screens with no mouse or trackpad: most have no keyboard either. */
+.tt-phone { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .tt-gate .tt-start { display: none; }
+  .tt-gate .tt-phone { display: block; }
+}

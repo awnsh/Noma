@@ -18,11 +18,14 @@ export default function WaitlistForm({
   submitLabel = 'Join the waitlist',
   center = false,
   stacked = false,
+  extra,
 }: {
   submitLabel?: string
   center?: boolean
   /** Button under the field at every width, for narrow spots. */
   stacked?: boolean
+  /** More fields to send with the email, e.g. the typing test's result. */
+  extra?: Record<string, string>
 }) {
   const id = useId()
   const { pathname } = useLocation()
@@ -53,6 +56,7 @@ export default function WaitlistForm({
           interest: 'keyboard',
           _subject: 'New Noma keyboard waitlist signup',
           ...attributionFields(pathname),
+          ...extra,
         }),
       })
       if (res.ok) {

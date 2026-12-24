@@ -2,6 +2,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "noma-website",
   "compatibility_date": "2026-08-28",
+  // Runs only for /api/*: counts typing tests. Everything else is static files.
+  "main": "./worker/index.ts",
   "observability": {
     "enabled": true
   },
@@ -10,6 +12,15 @@
     { "pattern": "www.nomashift.com", "custom_domain": true }
   ],
   "assets": {
-    "not_found_handling": "single-page-application"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // so /typing-test opens dist/client/typing-test/index.html without a redirect
+    "html_handling": "drop-trailing-slash",
+    "run_worker_first": ["/api/*"]
+  },
+  // Before the first deploy: `npx wrangler d1 create noma-events`, put its id
+  // here, then `npx wrangler d1 migrations apply noma-events --remote`.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "noma-events", "database_id": "PASTE-THE-ID-HERE" }
+  ]
 }
