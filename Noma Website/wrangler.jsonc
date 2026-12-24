@@ -18,9 +18,9 @@
     "html_handling": "drop-trailing-slash",
     "run_worker_first": ["/api/*"]
   },
-  // Before the first deploy: `npx wrangler d1 create noma-events`, put its id
-  // here, then `npx wrangler d1 migrations apply noma-events --remote`.
+  // The typing test's totals. After adding a file to migrations/, run
+  // `npx wrangler d1 migrations apply noma-events --remote`.
   "d1_databases": [
-    { "binding": "DB", "database_name": "noma-events", "database_id": "PASTE-THE-ID-HERE" }
+    { "binding": "DB", "database_name": "noma-events", "database_id": "1ee9d735-b3e6-4b7b-a162-420b8968384b" }
   ]
 }

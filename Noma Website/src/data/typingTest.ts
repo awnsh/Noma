@@ -3,8 +3,8 @@ import type { Kind, TypistType } from '../lib/typingMistakes'
 /** Head tags for /typing-test, also written into the prerendered page (scripts/prerender.mjs). */
 export const TYPING_TEST_PAGE = {
   path: '/typing-test',
-  title: 'What kind of typist are you? | Free typing test by Noma',
-  description: 'Take a free 60-second typing test to see the mistakes you make, including the ones you fix without noticing.',
+  title: 'What kind of typist are you? | Noma',
+  description: 'Can you type for 60 seconds without a mistake? Every slip counts, even the ones you fix without noticing.',
   image: 'https://nomashift.com/og-typing-test.png?v=1',
 }
 

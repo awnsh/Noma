@@ -198,7 +198,7 @@ export default function TypingTest() {
 
             <div className="tt-start">
               <p className="mt-6 max-w-[34em] text-balance text-[18px] font-medium leading-snug text-ink lg:text-[20px]">
-                Take a free 60-second typing test to see the mistakes you make, including the ones you fix without noticing.
+                Can you type for 60 seconds without a mistake? Every slip counts, even the ones you fix without noticing.
               </p>
               {lab && (
                 <div className="mt-9 max-w-[620px]">
@@ -232,7 +232,7 @@ export default function TypingTest() {
 
             <div className="tt-phone">
               <p className="mt-6 text-balance text-[18px] font-medium leading-snug text-ink">
-                Take a free 60-second typing test to see the mistakes you make, including the ones you fix without noticing.
+                Can you type for 60 seconds without a mistake? Every slip counts, even the ones you fix without noticing.
               </p>
               <p className="mt-6 text-balance text-[20px] font-semibold leading-snug text-ink">This one needs a real keyboard.</p>
               <SendLink />
@@ -274,6 +274,7 @@ export default function TypingTest() {
             type={stage.result.type}
             now={saved.now}
             before={saved.before}
+            perHour={(stage.result.total * 3_600_000) / stage.elapsedMs}
             hasSaved={hasSaved}
             onShared={onShared}
             onAnother={another}

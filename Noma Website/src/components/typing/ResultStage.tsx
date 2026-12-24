@@ -178,6 +178,7 @@ export default function ResultStage({
   type,
   now,
   before,
+  perHour,
   hasSaved,
   onShared,
   onAnother,
@@ -187,6 +188,8 @@ export default function ResultStage({
   type: TypistType
   now: SavedResult
   before: SavedResult | null
+  /** Mistakes in an hour of typing like this. */
+  perHour: number
   hasSaved: boolean
   onShared: () => void
   onAnother: () => void
@@ -203,6 +206,9 @@ export default function ResultStage({
       <div className="mt-12 grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <section>
           <h2 className={H3}>{mistakesLine(result)}</h2>
+          {type !== 'clean-one' && (
+            <p className="mt-2 text-[17px] text-ink">Keep that up for an hour and it’s about {Math.round(perHour / 10) * 10}.</p>
+          )}
           {result.total > 0 && <Bars result={result} />}
         </section>
         <div>
@@ -238,6 +244,9 @@ export default function ResultStage({
 
       <section className="mt-20">
         <h2 className={`${H2} max-w-[17em]`}>I’m building a keyboard that types what you meant. Want to know when it’s ready?</h2>
+        <p className="mt-5 max-w-[36em] text-pretty text-[18px] leading-snug text-ink">
+          Its keys are designed to learn how you press, so a brushed key can be ignored, and autocorrect is built in. It’s a prototype today.
+        </p>
         <div className="mt-7">
           <WaitlistForm extra={{ typist_type: TYPES[type].name, keyboard: KEYBOARDS.find((k) => k.id === now.keyboard)?.label ?? '' }} />
         </div>
