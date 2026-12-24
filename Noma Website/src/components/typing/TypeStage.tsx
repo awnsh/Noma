@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { TEST_SECONDS } from '../../data/typingTest'
 import { TypingRun, type View } from '../../lib/typingMistakes'
 import { SECONDARY } from './styles'
@@ -17,39 +17,42 @@ async function learnLayout() {
   }
 }
 
-/** The passage, coloured as it is typed. Stray letters show where they landed. */
-function Passage({ target, view }: { target: string; view: View }) {
-  const parts: ReactNode[] = []
-  let from = 0
-  const flush = (to: number) => {
-    if (to > from) {
-      const right = view.letters[from] === 'right'
-      parts.push(
-        <span key={from} className={right ? 'text-ink' : 'tt-wrong'}>
-          {target.slice(from, to)}
-        </span>,
-      )
-    }
-    from = to
-  }
-  for (let i = 0; i <= view.next; i++) {
-    const extra = view.extras.get(i)
-    if (extra !== undefined || i === view.next || view.letters[i] !== view.letters[from]) flush(i)
-    if (extra !== undefined) {
-      parts.push(
-        <span key={`x${i}`} className="tt-wrong">
-          {extra.replaceAll(' ', '\u2423')}
-        </span>,
-      )
-    }
-  }
+interface Token {
+  text: string
+  at: number
+}
+
+/**
+ * One word or space. `marks` has a character per letter (right, wrong or still
+ * ahead) and `strays` the letters that don't belong, so a key press redraws
+ * only the word it landed in.
+ */
+const Word = memo(function Word({ text, at, marks, strays }: Token & { marks: string; strays: string }) {
+  const stray = new Map(strays ? strays.split('\n').map((s) => [Number(s.slice(0, s.indexOf(':'))), s.slice(s.indexOf(':') + 1)]) : [])
   return (
-    <>
-      {parts}
-      <span className="caret tt-caret" data-caret />
-      <span className="tt-ahead">{target.slice(view.next)}</span>
-    </>
+    <span className={text === ' ' ? undefined : 'whitespace-nowrap'}>
+      {[...text].map((letter, i) => (
+        <span key={i} data-letter className={`tt-letter ${marks[i] === 'r' ? 'text-ink' : marks[i] === 'w' ? 'tt-wrong' : 'tt-ahead'}`}>
+          {letter}
+          {stray.has(at + i) && <span className="tt-stray">{stray.get(at + i)}</span>}
+        </span>
+      ))}
+    </span>
   )
+})
+
+/** The passage, coloured as it is typed. Nothing in it ever moves: stray letters float above where they landed. */
+function Passage({ tokens, view }: { tokens: Token[]; view: View }) {
+  return tokens.map(({ text, at }) => {
+    let marks = ''
+    const strays: string[] = []
+    for (let i = at; i < at + text.length; i++) {
+      marks += i < view.next ? view.letters[i][0] : '.'
+      const extra = view.extras.get(i)
+      if (extra) strays.push(`${i}:${extra.slice(-6).replaceAll(' ', '\u2423')}`)
+    }
+    return <Word key={at} text={text} at={at} marks={marks} strays={strays.join('\n')} />
+  })
 }
 
 export default function TypeStage({
@@ -72,6 +75,9 @@ export default function TypeStage({
   const over = useRef(false)
   const field = useRef<HTMLTextAreaElement>(null)
   const box = useRef<HTMLDivElement>(null)
+  const caret = useRef<HTMLSpanElement>(null)
+  const tokens = useMemo(() => [...passage.matchAll(/\S+|\s/g)].map((m) => ({ text: m[0], at: m.index })), [passage])
+  const live = typed !== '' || left < TEST_SECONDS
 
   const finish = useCallback(
     (elapsed: number) => {
@@ -102,13 +108,36 @@ export default function TypeStage({
     return () => window.clearInterval(t)
   }, [finish])
 
-  // Keep the line being typed second from the top.
-  useLayoutEffect(() => {
-    const caret = box.current?.querySelector<HTMLElement>('[data-caret]')
-    if (!box.current || !caret) return
-    const line = parseFloat(getComputedStyle(box.current).lineHeight)
-    box.current.scrollTop = Math.max(0, Math.floor(caret.offsetTop / line) - 1) * line
-  }, [view])
+  // Glide the caret to the next letter, and the text up a line once the second line is done.
+  const next = view.next
+  const place = useCallback(() => {
+    const el = box.current
+    const bar = caret.current
+    if (!el || !bar) return
+    const letters = el.querySelectorAll<HTMLElement>('[data-letter]')
+    const at = letters[Math.min(next, letters.length - 1)]
+    if (!at) return
+    const line = parseFloat(getComputedStyle(el).lineHeight)
+    const row = Math.floor((at.offsetTop + at.offsetHeight / 2) / line)
+    bar.style.transform = `translate(${at.offsetLeft + (next >= letters.length ? at.offsetWidth : 0)}px, ${row * line}px)`
+    el.style.transform = `translateY(${-Math.max(0, row - 1) * line}px)`
+  }, [next])
+  useLayoutEffect(place, [place])
+  useEffect(() => {
+    if (!box.current) return
+    const watch = new ResizeObserver(place)
+    watch.observe(box.current)
+    return () => watch.disconnect()
+  }, [place])
+
+  // The caret holds still while keys are coming and breathes when they stop.
+  useEffect(() => {
+    const bar = caret.current
+    if (!bar || startedAt.current === null) return
+    bar.dataset.busy = ''
+    const t = window.setTimeout(() => delete bar.dataset.busy, 500)
+    return () => window.clearTimeout(t)
+  }, [typed])
 
   const onKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
     // the same clock as performance.now(), read when the key went down rather than when this runs
@@ -127,30 +156,32 @@ export default function TypeStage({
       } else if (now - startedAt.current > TEST_MS) return finish(TEST_MS)
       run.press(e.key, e.code, now)
     }
-    const next = run.view()
-    setView(next)
+    const seen = run.view()
+    setView(seen)
     setTyped(run.typed)
-    if (next.done && startedAt.current !== null) finish(now - startedAt.current)
+    if (seen.done && startedAt.current !== null) finish(now - startedAt.current)
   }
 
   const block = (e: { preventDefault: () => void }) => e.preventDefault()
-  const passageText = useMemo(() => <Passage target={passage} view={view} />, [passage, view])
 
   return (
-    <div>
+    <div className={live ? 'tt-live' : undefined}>
       <div className="flex items-center justify-between gap-4">
         <p role="timer" aria-label="Time left" className="tnum font-wide text-[clamp(2rem,3.6vw,3.5rem)] font-semibold leading-none tracking-[-0.03em] text-ink">
           {left}
           <span className="ml-1 text-[0.45em] tracking-normal text-muted">s</span>
         </p>
-        <button type="button" onClick={onRestart} className={SECONDARY}>
+        <button type="button" onClick={onRestart} className={`${SECONDARY} tt-aside`}>
           Restart <span className="ml-2 hidden font-normal text-muted sm:inline">Esc</span>
         </button>
       </div>
 
       <div className={`tt-window relative mt-8 ${focused ? '' : 'tt-idle'}`}>
-        <div ref={box} aria-hidden className="tt-passage font-medium">
-          {passageText}
+        <div aria-hidden className="tt-passage font-medium">
+          <div ref={box} className="tt-text">
+            <Passage tokens={tokens} view={view} />
+            <span ref={caret} className="tt-caret" />
+          </div>
         </div>
         <p id="tt-passage" className="sr-only">
           {passage}
