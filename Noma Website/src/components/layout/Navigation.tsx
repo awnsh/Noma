@@ -10,6 +10,8 @@ const links = [
   { label: 'True Press', href: '#how', always: true },
   { label: 'Details', href: '#features' },
   { label: 'Finishes', href: '#finishes' },
+  // on phones it is in the footer: there is no room for it here, and the test needs a keyboard
+  { label: 'Typing test', href: '/typing-test' },
 ]
 
 /**
@@ -21,7 +23,8 @@ export default function Navigation() {
   const [scrolled, setScrolled] = useState(false)
   const [away, setAway] = useState(false)
   const theme = useHeaderTheme()
-  const home = useLocation().pathname === '/'
+  const { pathname } = useLocation()
+  const home = pathname === '/'
   const { scrollY } = useScroll()
   useMotionValueEvent(scrollY, 'change', (y) => {
     const before = scrollY.getPrevious() ?? 0
@@ -29,7 +32,7 @@ export default function Navigation() {
     setScrolled(y > (home ? 120 : 8))
     if (Math.abs(y - before) > 2) setAway(home && y > 72 && y > before)
   })
-  const clear = home && !scrolled
+  const clear = (home || pathname === '/typing-test') && !scrolled
 
   return (
     <header

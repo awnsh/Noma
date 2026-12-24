@@ -3,6 +3,8 @@ import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom'
 import App from './App.tsx'
 
+export { TYPING_TEST_PAGE } from './data/typingTest'
+
 /**
  * Build-time render of a route to HTML (scripts/prerender.mjs), so the
  * page's content is in the static HTML for crawlers, link previews and

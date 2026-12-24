@@ -9,6 +9,7 @@ import Privacy from './pages/Privacy'
 import Terms from './pages/Terms'
 import Uninstall from './pages/Uninstall'
 import Feedback from './pages/Feedback'
+import TypingTest from './pages/TypingTest'
 
 /**
  * Router/layout shell. Mouse wheels glide (SmoothScroll, 2026-12-23); touch
@@ -25,6 +26,7 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/typing-test" element={<TypingTest />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />

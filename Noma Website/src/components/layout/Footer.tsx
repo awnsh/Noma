@@ -2,6 +2,7 @@ import SiteLink from './SiteLink'
 import Logo from './Logo'
 
 const links = [
+  { label: 'Typing test', href: '/typing-test' },
   { label: 'Contact', href: '/contact' },
   { label: 'Privacy', href: '/privacy' },
   { label: 'Terms', href: '/terms' },
@@ -15,7 +16,7 @@ export default function Footer() {
           <Logo />
           <span className="text-sm text-faint">The keyboard that types what you meant.</span>
         </div>
-        <div className="flex items-center gap-6 text-sm">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
           {links.map((l) => (
             <SiteLink key={l.href} href={l.href} className="text-muted transition-colors hover:text-ink">
               {l.label}

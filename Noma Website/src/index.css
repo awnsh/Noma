@@ -520,3 +520,57 @@
   .caret { animation: none; }
   .corner-light { opacity: 1; }
 }
+
+/* The dare that leads to the typing test, on the home page: a band of night whose words come out of the dark as it scrolls into view. */
+.dare { --band: #050914; --slip: #ff9d85; --moon: clamp(40px, 4vw, 64px); }
+.dare-stage { height: clamp(440px, 62svh, 620px); background: linear-gradient(#040711, #070d1e 45%, #0d1731 72%); }
+.dare-sky { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.dare-sky canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dare-moon { position: absolute; left: 86%; top: 22%; width: var(--moon); height: var(--moon); translate: -50% -50%; rotate: -8deg; }
+.dare-moon img { width: 100%; height: 100%; }
+/* a little haze around it, no more */
+.dare-moon::before { content: ''; position: absolute; inset: -220%; background: radial-gradient(closest-side, rgb(170 192 235 / 0.16), rgb(130 156 210 / 0.06) 40%, transparent); }
+.dare-clouds { position: absolute; inset: auto 0 0; width: 100%; height: 62%; object-fit: cover; object-position: 50% 34%; }
+.dare-body { display: flex; height: 100%; flex-direction: column; justify-content: space-between; gap: 24px; padding-block: clamp(44px, 7svh, 72px) clamp(32px, 5.5svh, 52px); }
+.dare-line { font-size: clamp(2.35rem, 5vw, 5.4rem); line-height: 1.03; letter-spacing: -0.045em; max-width: 8.4em; }
+.dare-slip { color: var(--slip); }
+.dare-end p { text-shadow: 0 0 20px #0b1533; }
+.dare-end { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+@media (max-width: 639px) {
+  .dare-stage { height: 520px; }
+  .dare-moon { left: 84%; top: 11%; }
+  .dare-body { padding-top: 104px; }
+}
+@media (min-width: 640px) { .dare-end { flex-direction: row; align-items: center; gap: 36px; } }
+
+/* ---- /typing-test: the same sky, no keyboard in it. Words stay above the clouds. ---- */
+.tt { min-height: 100svh; padding: 128px 0 min(56vw, 440px); --form-note: var(--color-muted); }
+.tt-clouds { position: absolute; inset: auto 0 0; z-index: -1; height: min(68vw, 560px); overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 60%); mask-image: linear-gradient(transparent, #000 60%); }
+.tt-clouds img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.tt-title { font-size: clamp(2.7rem, 6.4vw, 6.4rem); line-height: 0.98; text-wrap: balance; }
+.tt-type { font-size: clamp(3.1rem, 9.6vw, 9.5rem); line-height: 0.95; }
+/* A window three lines tall. The text is laid out once and never moves: the caret glides over it and it glides up a line at a time. */
+.tt-passage { --pad: 0.75em; height: calc(3lh + 0.4em); padding-top: 0.4em; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); overflow: hidden; font-size: clamp(1.45rem, 2.7vw, 2.6rem); line-height: 1.75; letter-spacing: -0.01em; transition: opacity 200ms; -webkit-mask-image: linear-gradient(transparent, #000 0.4em, #000 calc(100% - 0.3lh), transparent); mask-image: linear-gradient(transparent, #000 0.4em, #000 calc(100% - 0.3lh), transparent); }
+.tt-text { position: relative; will-change: transform; transition: transform 220ms var(--ease-out-quart); }
+.tt-idle .tt-passage { opacity: 0.45; }
+.tt-letter { position: relative; transition: color 90ms linear; }
+.tt-wrong { color: var(--color-error); text-decoration: underline 2px; text-underline-offset: 0.22em; }
+.tt-ahead { color: #4a5977; }
+.tt-stray { position: absolute; left: 0; bottom: 88%; translate: -50% 0; font-size: 0.56em; line-height: 1; font-weight: 700; white-space: nowrap; color: var(--color-error); }
+.tt-caret { position: absolute; left: -2px; top: 0.33em; width: 3px; height: 1.1em; border-radius: 2px; background: var(--color-navy); will-change: transform; transition: transform 100ms ease-out; animation: tt-breathe 1.1s ease-in-out infinite; }
+.tt-caret[data-busy] { animation: none; }
+@keyframes tt-breathe { 50% { opacity: 0.15; } }
+/* Once typing starts, everything but the words steps back. */
+.tt-aside { transition: opacity 300ms; }
+.tt-live .tt-aside:not(:hover, :focus-visible) { opacity: 0.4; }
+body:has(.tt-live) header:not(:hover, :focus-within) { opacity: 0.3; }
+@media (prefers-reduced-motion: reduce) {
+  .tt-text, .tt-letter, .tt-caret, .tt-aside, .tt-passage { transition: none; animation: none; }
+}
+.tt-window:focus-within { outline: none; }
+/* Touch screens with no mouse or trackpad: most have no keyboard either. */
+.tt-phone { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .tt-gate .tt-start { display: none; }
+  .tt-gate .tt-phone { display: block; }
+}
