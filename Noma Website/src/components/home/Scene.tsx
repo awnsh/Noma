@@ -4,6 +4,24 @@ import { useInView, useReducedMotion } from 'framer-motion'
 const TALL = '(max-aspect-ratio: 6/5)'
 const PHONE = '(max-width: 599px) and (max-aspect-ratio: 6/5)'
 
+/** Each film's size in pixels. */
+const SIZE = { tall: [1080, 2340], mid: [1620, 2100], wide: [2880, 1620] } as const
+
+/** The AV1 film is smaller and cleaner, but only worth it where the device has a chip for it; the rest get H.264. */
+async function bestFilm(shape: keyof typeof SIZE) {
+  const [width, height] = SIZE[shape]
+  try {
+    const can = await navigator.mediaCapabilities.decodingInfo({
+      type: 'file',
+      video: { contentType: 'video/mp4; codecs="av01.0.13M.08"', width, height, bitrate: 3_000_000, framerate: 60 },
+    })
+    if (can.supported && can.smooth && can.powerEfficient) return `/media/noma-sky-spin-${shape}-av1.mp4`
+  } catch {
+    // an older browser that can't say
+  }
+  return `/media/noma-sky-spin-${shape}.mp4`
+}
+
 /**
  * The keyboard alone in the sky. `spin` turns over the clouds in the hero;
  * `away` is the same sky later on, with the keyboard far off (a still).
@@ -33,9 +51,9 @@ export default function Scene({ name, alt, priority = false }: { name: 'spin' | 
       const shape = phone.matches ? 'tall' : tall.matches ? 'mid' : 'wide'
       if (v.dataset.shape !== shape) {
         // Safari only streams video from servers that send it in pieces, and
-        // the host does not, so the (about 1 MB) file is fetched whole first.
+        // the host does not, so the file is fetched whole first.
         try {
-          const res = await fetch(`/media/noma-sky-spin-${shape}.mp4`)
+          const res = await fetch(await bestFilm(shape))
           if (!res.ok) return
           const blob = await res.blob()
           if (stale) return
@@ -67,8 +85,8 @@ export default function Scene({ name, alt, priority = false }: { name: 'spin' | 
         {film && <source media={TALL} srcSet="/media/noma-sky-spin-mid.webp" />}
         <img
           src={`/media/noma-sky-${name}-wide.webp`}
-          width={1920}
-          height={1080}
+          width={2880}
+          height={1620}
           alt={alt}
           loading={priority ? 'eager' : 'lazy'}
           fetchPriority={priority ? 'high' : 'auto'}

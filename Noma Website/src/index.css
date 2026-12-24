@@ -363,6 +363,8 @@
 /* Upright windows: title, keyboard, form. Wide ones: words on the left, keyboard on the right. */
 .hero { min-height: max(100svh, 205vw); }
 .hero-scene { inset: 0; }
+/* Does nothing to the picture. It keeps the film blended with the page: without it Chrome keeps moving the film to its own screen layer and back during a scroll, and the sky changes color. */
+.hero-scene video { filter: brightness(1); }
 .hero-words { position: absolute; inset: 0; padding-top: 88px; --form-note: var(--color-ink); }
 .hero-title { font-size: 10.8vw; line-height: 0.98; text-wrap: balance; }
 .hero-ask > p { margin-top: 12px; max-width: 50vw; }
