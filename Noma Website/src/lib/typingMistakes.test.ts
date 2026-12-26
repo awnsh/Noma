@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { CLIP_WINDOW_MS, keysTouch, TypingRun, typistType } from './typingMistakes.ts'
+import { CLIP_WINDOW_MS, keysTouch, PAUSE_CAP_MS, TypingRun, typistType } from './typingMistakes.ts'
+import { hoursAYear } from './typingResults.ts'
 
 const codeOf = (c: string) =>
   c === ' ' ? 'Space' : c === '.' ? 'Period' : c === ',' ? 'Comma' : `Key${c.toUpperCase()}`
@@ -189,6 +190,44 @@ test('key timing is kept for lab files', () => {
   run.release('KeyA', 90)
   run.release('KeyB', 130)
   assert.deepEqual(run.presses.map((p) => [p.position, p.down, p.up]), [[0, 10, 90], [1, 60, 130]])
+})
+
+/** Like `type`, with a time on every key. `~` waits ten seconds. */
+function fixMs(target: string, keys: string, elapsed = 60000) {
+  const run = new TypingRun(target)
+  let t = 0
+  for (const k of keys) {
+    t += k === '~' ? 10000 : 100
+    if (k === '~') continue
+    if (k === '<') run.backspace(false, t)
+    else run.press(k, codeOf(k), t)
+  }
+  return run.result(elapsed).fixMs
+}
+
+test('time spent fixing runs from the slip until the typing is back where it was', () => {
+  assert.equal(fixMs('string ', 'string '), 0)
+  assert.equal(fixMs('string ', 'stribg '), 0) // left in: no time spent
+  assert.equal(fixMs('string ', 'strib<ng '), 200) // one backspace, one letter
+  assert.equal(fixMs('string ', 'stribg<<ng '), 400)
+  assert.equal(fixMs('string along ', 'strib<ng alp<ong '), 400) // two fixes add up
+  assert.equal(fixMs('string ', 'strib<b<ng '), 400) // the same slip twice
+})
+
+test('going back over text that was right is not a fix', () => {
+  assert.equal(fixMs('string ', 'strin<<in' + 'g '), 0)
+})
+
+test('a long pause counts only up to the cap, and the clock can run out mid-fix', () => {
+  assert.equal(fixMs('string ', 'strib~<ng '), PAUSE_CAP_MS + 100)
+  assert.equal(fixMs('string ', 'stribg<<', 1000), 500) // 200 of deleting, 300 until time was up
+  assert.equal(fixMs('string ', 'stribg<<', 60000), 200 + PAUSE_CAP_MS)
+})
+
+test('hours a year', () => {
+  assert.equal(hoursAYear(6000, 60000, 2), 50)
+  assert.equal(hoursAYear(0, 60000, 8), 0)
+  assert.equal(hoursAYear(0, 0, 2), 0)
 })
 
 test('typist types', () => {

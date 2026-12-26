@@ -13,6 +13,9 @@
 /** How close together two neighbouring keys must go down to look like one clipped the other. A starting guess, not a known fact. */
 export const CLIP_WINDOW_MS = 80
 
+/** The longest pause that counts as fixing. Anything past it is someone thinking or looking away. */
+export const PAUSE_CAP_MS = 2000
+
 export const KINDS = ['extra', 'wrong', 'missed', 'swapped'] as const
 export type Kind = (typeof KINDS)[number]
 export type Counts = Record<Kind, number>
@@ -54,6 +57,8 @@ export interface Result {
   counts: Counts
   total: number
   fixed: number
+  /** Time spent on the fixed ones: from the last key before backspacing until the typing is back to where it was. */
+  fixMs: number
   clipped: number
   nextDoor: number
   /** Letters, spaces and punctuation pressed, including ones deleted later. */
@@ -133,6 +138,10 @@ export class TypingRun {
   /** What was wrong when the current stretch of backspacing began. */
   private snapshot: Mistake[] | null = null
   private broke = new Set<number>()
+  /** The fix under way: where the typing had got to, how long it has taken, and the mistakes fixed before it. */
+  private fixing: { goal: number; ms: number; before: number } | null = null
+  private fixMs = 0
+  private lastKey = 0
 
   /** `layout` maps letters to key codes, where the browser can say (navigator.keyboard). */
   constructor(target: string, layout?: ReadonlyMap<string, string>) {
@@ -150,10 +159,15 @@ export class TypingRun {
   press(key: string, code: string, down: number, repeat = false) {
     if (repeat || [...key].length !== 1) return
     this.settle()
+    this.tick(down)
     const press: Press = { id: this.presses.length, code, key, down, up: null, position: this.text.length }
     this.presses.push(press)
     this.text.push(press)
     this.addRow()
+    if (this.fixing && this.end() >= this.fixing.goal) {
+      this.fixMs += this.spent()
+      this.fixing = null
+    }
   }
 
   release(code: string, up: number) {
@@ -173,6 +187,8 @@ export class TypingRun {
   backspace(word = false, down = 0, repeat = false) {
     if (!this.text.length) return
     this.snapshot ??= this.mistakesNow()
+    this.fixing ??= { goal: this.end(), ms: 0, before: this.fixedMistakes.length }
+    this.tick(down)
     this.broke.add(this.presses.length)
     let n = this.text.length - 1
     if (word) {
@@ -208,11 +224,15 @@ export class TypingRun {
     const pressed = this.presses.length
     const total = mistakes.length
     const accuracy = pressed ? Math.max(0, 100 * (1 - total / pressed)) : 0
+    // time can run out halfway through a fix
+    const over = (this.presses[0]?.down ?? 0) + elapsedMs
+    const unfinished = this.spent() && this.spent() + this.gap(over)
     const right = this.steps().filter((s) => s.op === 'match').length
     return {
       counts,
       total,
       fixed: this.fixedMistakes.length,
+      fixMs: Math.min(elapsedMs, this.fixMs + unfinished),
       clipped: mistakes.filter((m) => m.clipped).length,
       nextDoor: mistakes.filter((m) => m.nextDoor).length,
       letters: pressed,
@@ -221,6 +241,20 @@ export class TypingRun {
       type: typistType(counts, pressed, accuracy),
       mistakes,
     }
+  }
+
+  private gap(now: number) {
+    return Math.min(PAUSE_CAP_MS, Math.max(0, now - this.lastKey))
+  }
+
+  private tick(now: number) {
+    if (this.fixing) this.fixing.ms += this.gap(now)
+    this.lastKey = Math.max(this.lastKey, now)
+  }
+
+  /** The time in the fix under way. Going back over text that was right is not a fix. */
+  private spent() {
+    return this.fixing && this.fixedMistakes.length > this.fixing.before ? this.fixing.ms : 0
   }
 
   /** A stretch of backspacing is over: the mistakes it took away were made and fixed. */

@@ -275,6 +275,7 @@ export default function TypingTest() {
             now={saved.now}
             before={saved.before}
             perHour={(stage.result.total * 3_600_000) / stage.elapsedMs}
+            elapsedMs={stage.elapsedMs}
             hasSaved={hasSaved}
             onShared={onShared}
             onAnother={another}

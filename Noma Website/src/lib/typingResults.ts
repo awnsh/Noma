@@ -43,6 +43,13 @@ export function clearResults() {
 
 export const per100 = (count: number, letters: number) => (100 * count) / letters
 
+/** Weekdays in a year, less two weeks off. */
+export const WORKDAYS = 250
+
+/** Hours a year spent fixing mistakes, if every hour of typing went like the test. */
+export const hoursAYear = (fixMs: number, elapsedMs: number, hoursADay: number) =>
+  elapsedMs > 0 ? (fixMs / elapsedMs) * hoursADay * WORKDAYS : 0
+
 export function mistakesLine({ total, fixed }: Pick<Result, 'total' | 'fixed'>) {
   if (total === 0) return 'You made no mistakes.'
   const made = `You made ${total} ${total === 1 ? 'mistake' : 'mistakes'}`

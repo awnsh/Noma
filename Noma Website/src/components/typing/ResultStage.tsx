@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { KEYBOARDS, KIND_LABELS, SHARE_LINK, TYPES } from '../../data/typingTest'
 import { KINDS, type Result, type TypistType } from '../../lib/typingMistakes'
 import { drawResultPicture } from '../../lib/typingPicture'
-import { mistakesLine, per100, type SavedResult } from '../../lib/typingResults'
+import { hoursAYear, mistakesLine, per100, WORKDAYS, type SavedResult } from '../../lib/typingResults'
 import TruePress from '../ui/TruePress'
 import WaitlistForm from '../ui/WaitlistForm'
 import { H2, H3 } from '../home/styles'
@@ -40,6 +40,48 @@ export function Bars({ result }: { result: Result }) {
         </li>
       ))}
     </ul>
+  )
+}
+
+const HOURS_A_DAY = [1, 2, 4, 6]
+
+/** The time lost to fixing: measured in the test, then stretched over a year of the typing they say they do. */
+function Hours({ fixMs, elapsedMs }: { fixMs: number; elapsedMs: number }) {
+  const [perDay, setPerDay] = useState(2)
+  const hours = hoursAYear(fixMs, elapsedMs, perDay)
+  const small = hours < 1
+  const amount = small ? Math.max(1, Math.round(hours * 60)) : Math.round(hours)
+  const days = Math.round(hours / 8)
+  const seconds = Math.max(1, Math.round(fixMs / 1000))
+  return (
+    <section className="mt-12">
+      <h2 className={H3}>Time you lose fixing mistakes</h2>
+      <p aria-live="polite" className="mt-4 text-ink">
+        <span className="tnum font-wide text-[clamp(3rem,6.4vw,6rem)] font-semibold leading-none tracking-[-0.04em] text-navy">{amount}</span>{' '}
+        <span className="ml-1.5 font-wide text-[clamp(1.3rem,2.2vw,2.1rem)] font-semibold tracking-[-0.02em]">
+          {small ? (amount === 1 ? 'minute' : 'minutes') : amount === 1 ? 'hour' : 'hours'} a year
+        </span>
+        {days >= 2 && <span className="mt-3 block text-[17px]">That’s about {days} full workdays of going back.</span>}
+      </p>
+      <fieldset className="mt-6">
+        <legend className="text-[17px] text-ink">How many hours do you type on a workday?</legend>
+        <div className="mt-3 flex flex-wrap gap-2.5">
+          {HOURS_A_DAY.map((h) => (
+            <label
+              key={h}
+              className="tnum inline-flex min-h-[46px] min-w-[58px] cursor-pointer items-center justify-center rounded-[10px] border border-edge bg-raised px-4 text-[15px] font-semibold text-ink hover:border-ink has-checked:border-navy has-checked:bg-navy has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-navy"
+            >
+              <input type="radio" name="hours-a-day" checked={perDay === h} onChange={() => setPerDay(h)} className="sr-only" />
+              {h}
+              <span className="sr-only">{h === 1 ? ' hour' : ' hours'}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <p className={`mt-4 max-w-[36em] ${NOTE}`}>
+        You spent {seconds} of {Math.round(elapsedMs / 1000)} seconds fixing mistakes in this test. The year is an estimate: all your typing going like this, {WORKDAYS} workdays.
+      </p>
+    </section>
   )
 }
 
@@ -180,6 +222,7 @@ export default function ResultStage({
   now,
   before,
   perHour,
+  elapsedMs,
   hasSaved,
   onShared,
   onAnother,
@@ -191,6 +234,7 @@ export default function ResultStage({
   before: SavedResult | null
   /** Mistakes in an hour of typing like this. */
   perHour: number
+  elapsedMs: number
   hasSaved: boolean
   onShared: () => void
   onAnother: () => void
@@ -203,6 +247,8 @@ export default function ResultStage({
         {TYPES[type].name}
       </h1>
       <p className="mt-5 text-balance text-[clamp(1.2rem,1.7vw,1.6rem)] font-medium leading-snug text-ink">{TYPES[type].line}</p>
+
+      {result.fixMs > 0 && <Hours fixMs={result.fixMs} elapsedMs={elapsedMs} />}
 
       <div className="mt-12 grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <section>
